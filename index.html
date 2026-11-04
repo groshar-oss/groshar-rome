@@ -193,6 +193,11 @@ const PL = {
   giolitti:{he:"Giolitti", q:"Giolitti, Via degli Uffici del Vicario 40, Roma", ll:[41.9009,12.4782], t:"גלידרייה היסטורית ליד הפנתיאון"},
   roscioli:{he:"Roscioli Salumeria", q:"Salumeria Roscioli, Via dei Giubbonari 21, Roma", ll:[41.8939,12.4737], w:"https://www.salumeriaroscioli.com", t:"קרבונרה, בוראטה ונקניקים · 12:30–15:00"},
   zuma:{he:"זומה – פאלאצו פנדי", q:"Zuma Rome, Via della Fontanella di Borghese 48, Roma", ll:[41.9038,12.4778], w:"https://zumarestaurant.com/en/rome", t:"מסעדה בקומה 4, רופטופ בקומה 5 · הכניסה משמאל לחנות פנדי · ערב 19:00–23:30 · הרופטופ מ-18:00 בלי הזמנה"},
+  russie:{he:"Stravinskij Bar – Hotel de Russie", q:"Stravinskij Bar, Hotel de Russie, Via del Babuino 9, Roma", ll:[41.9100,12.4765], w:"https://www.roccofortehotels.com/hotels-and-resorts/hotel-de-russie/dining/stravinskij-bar/", t:"בר בחצר פנימית של מלון היסטורי ליד פיאצה דל פופולו · 10:00–01:00 · בלי בגדי ספורט"},
+  margutta:{he:"ויה מרגוטה", q:"Via Margutta, Roma", ll:[41.9077,12.4807], t:"רחוב האמנים השקט, גלריות וחצרות מטופחות"},
+  jerry:{he:"The Jerry Thomas Project", q:"The Jerry Thomas Project, Vicolo Cellini 30, Roma", ll:[41.8985,12.4688], t:"ספיקאיזי מוכר · חובה להזמין מראש · דמי חבר €5 וסיסמה יומית מהאתר"},
+  doria:{he:"גלריה דוריה פמפילי", q:"Galleria Doria Pamphilj, Via del Corso 305, Roma", ll:[41.8980,12.4813], t:"ארמון פרטי עם קרוואג׳ו, ולסקז ואולם המראות · ראשון 10:00–20:00, כניסה אחרונה שעה לפני"},
+  fori:{he:"הפורומים הקיסריים", q:"Via dei Fori Imperiali, Roma", ll:[41.8940,12.4870], t:"מוארים בערב · בדרך מהמרכז למונטי"},
   portaportese:{he:"שוק פורטה פורטזה", q:"Mercato di Porta Portese, Roma", ll:[41.8838,12.4740], t:"שוק הפשפשים, רק בראשון בבוקר · לשמור על הארנק"},
   smt:{he:"סנטה מריה בטרסטוורה", q:"Basilica di Santa Maria in Trastevere, Roma", ll:[41.8894,12.4699], t:"פסיפסי זהב מהמאה ה-12 · כניסה חופשית"},
   tiberina:{he:"האי טיבריה", q:"Isola Tiberina, Roma", ll:[41.8906,12.4775], t:"הגשר העתיק בין טרסטוורה לגטו"},
@@ -215,7 +220,7 @@ ev(0,"09:45",null,"טיסה LY383 לרומא","נתב״ג טרמינל 3 · מו
 ev(0,"13:30","fco","נחיתה בפיומיצ׳ינו","בביקורת הגבולות יש רישום ביומטרי חדש (EES), לקחת בחשבון זמן",{dur:45});
 ev(0,"14:30","hotel","מונית למלון","רק מוניות לבנות רשמיות מהתחנה · יש תעריף קבוע לתוך חומות העיר, לוודא עם הנהג לפני שיוצאים · בערך 45 דק׳",{k:"f",dur:45});
 ev(0,"15:15","hotel","צ׳ק-אין במלון","ביטול חינם עד 3.2 בחצות",{dur:60,doc:"hotel",b:"hotel"});
-ev(0,"16:30","argentina","הליכה: לארגו ארג׳נטינה והפנתיאון","3 דק׳ מהמלון, ומשם עוד 5 דק׳ לפנתיאון",{dur:60});
+ev(0,"16:30","argentina","הליכה: לארגו ארג׳נטינה והפנתיאון","3 דק׳ מהמלון, ומשם עוד 5 דק׳ לפנתיאון",{dur:50});
 ev(0,"17:30","salotto","אפריטיבו ב-Salotto 42","",{dur:60});
 ev(0,"19:00","daenzo","ארוחת ערב ב-Da Enzo al 29","לא מקבלים הזמנות · נפתח ב-19:30, להגיע לתור מוקדם · מומלץ: קרבונרה, קאצ׳ו א פפה, טירמיסו",{dur:120});
 ev(0,"21:15","freni","דרינק בטרסטוורה","Freni e Frizioni, 5 דק׳ הליכה",{k:"r",dur:75});
@@ -223,16 +228,19 @@ ev(1,"08:30","rcaffe","ארוחת בוקר ב-Roscioli Caffè","ארוחת הב�
 ev(1,"09:30","colonna","פאלאצו קולונה","האולם הגדול, אוסף הציורים והגנים · כניסה אחרונה 13:15",{dur:150,b:"colonna"});
 ev(1,"12:15","giolitti","גלידה בג׳וליטי בדרך","",{k:"r",dur:20});
 ev(1,"13:15","roscioli","צהריים ב-Roscioli Salumeria","",{dur:90,b:"roscioli"});
-ev(1,"15:00","hotel","מנוחה במלון","",{dur:150});
-ev(1,"17:50","zuma","אפריטיבו ברופטופ של זומה","קומה 5 · נפתח ב-18:00 בלי הזמנה, כדאי להגיע כמה דקות לפני",{dur:110});
-ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4",{dur:150,b:"zuma"});
-ev(1,"22:30","zuma","נשארים ללאונג׳ עם DJ","בשבת הבר פתוח עד 2 בלילה",{k:"r",dur:60});
+ev(1,"15:00","hotel","מנוחה במלון","",{dur:120});
+ev(1,"17:40","russie","אפריטיבו בחצר של Hotel de Russie","Stravinskij Bar · מונית קצרה או 30 דק׳ הליכה דרך הקורסו",{dur:55});
+ev(1,"18:45","margutta","הליכה בוויה מרגוטה לכיוון זומה","רחוב האמנים, ומשם דרך ויה דל קורסו · כ-15 דק׳",{dur:45});
+ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4 · אם בא לכם, עולים אחרי הארוחה לדרינק ברופטופ בקומה 5, בלי הזמנה",{dur:135,b:"zuma"});
+ev(1,"22:30","jerry","קוקטייל אחרון: The Jerry Thomas Project","ספיקאיזי, כ-15 דק׳ הליכה מזומה · חובה להזמין מראש",{k:"r",dur:75});
 ev(2,"09:00","portaportese","שוק הפשפשים פורטה פורטזה","20 דק׳ הליכה מהמלון או טראם 8",{dur:90});
 ev(2,"10:45","smt","שיטוט בטרסטוורה","סנטה מריה בטרסטוורה והסמטאות סביבה",{dur:75});
 ev(2,"12:30","tiberina","הליכה לגטו דרך האי טיבריה","",{dur:20});
 ev(2,"13:00","nonnabetta","צהריים ב-Nonna Betta","קרצ׳ופי אלה ג׳ודיה, פברואר הוא עונת הארטישוק",{dur:90,b:"nonnabetta"});
 ev(2,"14:35","boccione","מאפייה: Boccione","פיצה אברייקה לקינוח · לבדוק שהם פתוחים",{k:"r",dur:15});
-ev(2,"15:00","hotel","מנוחה במלון","היום הכניסה לאתרים הממלכתיים בחינם, ולכן הם עמוסים מאוד",{dur:240});
+ev(2,"15:00","hotel","מנוחה במלון","",{dur:90});
+ev(2,"16:45","doria","גלריה דוריה פמפילי","ארמון פרטי, לא חלק מהכניסה החינמית של היום ולכן לא עמוס · 8 דק׳ מהמלון",{dur:90});
+ev(2,"18:40","fori","הליכה למונטי לאורך הפורומים המוארים","כ-20 דק׳ עד המסעדה",{dur:40});
 ev(2,"19:30","trescalini","ארוחת ערב במונטי – Ai Tre Scalini","",{dur:105});
 ev(2,"21:30","kong","Drink Kong","",{dur:120,b:"kong"});
 ev(3,"08:30","rcaffe","ארוחת בוקר","Roscioli Caffè או בית קפה ליד המלון",{k:"r",dur:45});
@@ -299,13 +307,14 @@ const FOOD = [
   ["Da Remo","testaccio","🍕 פיצה","פיצה רומאית דקה · ערב בלבד, סגור בראשון",[41.8792,12.4748]],
   ["רופטופ זומה","bars","🍸 קוקטיילים","נוף לגגות · מ-18:00 בלי הזמנה","zuma"],
   ["Salotto 42","bars","🍸 קוקטיילים","מול מקדש אדריאנוס","salotto"],
-  ["The Jerry Thomas Project","bars","🍸 ספיקאיזי","צריך להזמין · Vicolo Cellini 30",[41.8985,12.4688]],
+  ["The Jerry Thomas Project","bars","🍸 ספיקאיזי","צריך להזמין, דמי חבר €5","jerry"],
+  ["Stravinskij Bar","bars","🍸 קוקטיילים","חצר של Hotel de Russie","russie"],
   ["Il Goccetto","bars","🍷 בר יין","בר יין שכונתי ותיק · יש דיווח שנסגר, לבדוק לפני · Via dei Banchi Vecchi 14",[41.8982,12.4689]]
 ].map(([n,a,tag,no,p]) => typeof p === "string" ? {n,a,tag,no,ll:PL[p].ll,q:PL[p].q,w:PL[p].w} : {n,a,tag,no,ll:p,q:n+", Roma"});
 
 /* ============ CHANGES (banner hides after 48 h) ============ */
 const CHANGES = [
-  {at:"2027-01-01T00:00:00Z", he:""}
+  {at:"2026-11-04T11:15:00Z", he:"עודכן: שבת – אפריטיבו בחצר של Hotel de Russie והליכה בוויה מרגוטה לפני זומה, וקוקטייל אחרון ב-Jerry Thomas • ראשון – גלריה דוריה פמפילי והליכה לאורך הפורומים בדרך למונטי • אוכל – קישורים ישירים לתפריטים"}
 ].filter(c => c.he);
 
 const PACK = ["דרכונים (בתוקף 6 חודשים לפחות)","כרטיסי אשראי ומעט מזומן באירו","ביטוח נסיעות","מתאם לשקע איטלקי","מטען וסוללה ניידת","מטרייה מתקפלת","נעלי הליכה נוחות","מעיל ושכבות","בגדים אלגנטיים לערב בזומה","כיסוי כתפיים לכנסיות","אפליקציית מוניות","תרופות קבועות"];
@@ -449,8 +458,8 @@ function viewNow(){
     if(open.length) parts.push(`<section class="sec"><h2>עוד להזמין (${open.length})</h2><div class="panel list">${open.slice(0,4).map(b => `<div class="row" style="justify-content:space-between"><span>${b.urgent ? '<span class="urg">דחוף · </span>' : ""}${esc(b.he)}</span>${b.u ? `<a class="btn ghost sm" href="${b.u}" target="_blank" rel="noopener">להזמנה ↗</a>` : ""}</div>`).join("")}<a href="#more" class="small">לכל ההזמנות ←</a></div></section>`);
     parts.push(`<section class="sec"><h2>מזג אוויר</h2>${wxBlock()}</section>`);
     parts.push(`<section class="sec"><h2>הבא בתור</h2>${evCard(nb)}</section>`);
-    const rec = EV.find(e => e.ti.includes("רופטופ"));
-    parts.push(`<section class="sec">${evCard(rec)}</section>`);
+    const rec = EV.find(e => e.p === "russie");
+    if(rec) parts.push(`<section class="sec">${evCard(rec)}</section>`);
   } else {
     parts.push(`<section class="sec"><div class="panel">מקווים שנהניתם. המסלול המלא נשאר בלשונית לו״ז.</div></section>`);
   }
