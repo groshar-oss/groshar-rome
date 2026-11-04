@@ -512,9 +512,28 @@ const DCOL = ["var(--d0)","var(--d1)","var(--d2)","var(--d3)"];
 function viewMap(){
   const keys = Object.keys(PL).filter(k => !PL[k].off && k !== "hotel" && EV.some(e => e.p === k && (MAPDAY === "all" || e.d === +MAPDAY)));
   const river = TIBER.map(px).map(([x,y],i) => (i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)).join(" ");
-  let n = 0;
-  const pins = keys.map(k => { const e = EV.find(x => x.p === k && (MAPDAY === "all" || x.d === +MAPDAY)); const [x,y] = px(PL[k].ll); n++;
-    return `<g class="pin" data-place="${k}" tabindex="0" role="button" aria-label="${esc(PL[k].he)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${DCOL[e.d]}" stroke="#fff" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle">${n}</text></g>`; });
+  const firstEv = k => EV.find(x => x.p === k && (MAPDAY === "all" || x.d === +MAPDAY));
+  keys.sort((a,b) => firstEv(a).i - firstEv(b).i);
+  /* spread pins that sit on top of each other; a thin line points back to the real spot */
+  const [hx0,hy0] = px(PL.hotel.ll);
+  const P = keys.map(k => { const [x,y] = px(PL[k].ll); return {k, ox:x, oy:y, x, y}; });
+  const MIN = 25, HMIN = 28;
+  for(let it = 0; it < 80; it++){
+    let moved = false;
+    for(let i = 0; i < P.length; i++){
+      for(let j = i+1; j < P.length; j++){
+        const a = P[i], b = P[j]; let dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx,dy);
+        if(d < MIN){ if(d < .01){ dx = Math.cos(j*2.4); dy = Math.sin(j*2.4); d = 1; } const push = (MIN-d)/2; a.x -= dx/d*push; a.y -= dy/d*push; b.x += dx/d*push; b.y += dy/d*push; moved = true; }
+      }
+      const a = P[i]; let dx = a.x-hx0, dy = a.y-hy0, d = Math.hypot(dx,dy);
+      if(d < HMIN){ if(d < .01){ dx = 1; dy = 0; d = 1; } a.x += dx/d*(HMIN-d); a.y += dy/d*(HMIN-d); moved = true; }
+      a.x = Math.min(MW-13, Math.max(13, a.x)); a.y = Math.min(MH-13, Math.max(13, a.y));
+    }
+    if(!moved) break;
+  }
+  const pins = P.map((p,i) => { const e = firstEv(p.k), f = v => v.toFixed(1);
+    const lead = Math.hypot(p.x-p.ox, p.y-p.oy) > 4 ? `<line x1="${f(p.ox)}" y1="${f(p.oy)}" x2="${f(p.x)}" y2="${f(p.y)}" stroke="#231C17" stroke-width="1.2"/><circle cx="${f(p.ox)}" cy="${f(p.oy)}" r="2.5" fill="#231C17"/>` : "";
+    return `<g class="pin" data-place="${p.k}" tabindex="0" role="button" aria-label="${esc(PL[p.k].he)}">${lead}<circle cx="${f(p.x)}" cy="${f(p.y)}" r="11" fill="${DCOL[e.d]}" stroke="#fff" stroke-width="2"/><text x="${f(p.x)}" y="${f(p.y+4)}" text-anchor="middle">${i+1}</text></g>`; });
   const foods = MAPFOOD ? FOOD.map((f,i) => { const [x,y] = px(f.ll); return `<g class="pin" data-food="${i}" tabindex="0" role="button" aria-label="${esc(f.n)}"><rect x="${(x-6).toFixed(1)}" y="${(y-6).toFixed(1)}" width="12" height="12" fill="#E2AF4A" stroke="#231C17" stroke-width="1.5" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/></g>`; }).join("") : "";
   const [hx,hy] = px(PL.hotel.ll);
   const list = keys.map((k,i) => `<button type="button" class="chip" data-place="${k}" style="text-align:right">${i+1}. ${esc(PL[k].he)}</button>`).join("");
