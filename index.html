@@ -123,6 +123,13 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .msg.me{background:var(--ink);color:var(--cream);align-self:flex-start;max-width:85%}
 .msg.ai{background:var(--panel);border:2px solid var(--ink);max-width:95%;align-self:flex-end}
 .nowcard{border-width:3px}
+.fold summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"◂";margin-left:8px;color:var(--red);transition:transform .15s}
+.fold[open] summary::before{transform:rotate(-90deg)}
+.phr{border-bottom:1px solid var(--line);padding-bottom:8px}
+.phr:last-child{border-bottom:0}
+.itl{font-family:var(--f-disp);font-size:18px;color:var(--red);text-align:right}
 .count{font-family:var(--f-disp);font-size:28px;color:var(--red);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
@@ -184,7 +191,7 @@ const PL = {
   hotel:{he:"המלון – Radisson Collection Roma Antica", q:"Radisson Collection Hotel Roma Antica, Via delle Botteghe Oscure 46, Roma", ll:[41.8951,12.4791], t:"Via delle Botteghe Oscure 46 · צ׳ק-אין מ-15:00, צ׳ק-אאוט עד 12:00 · ארוחת בוקר לא כלולה"},
   fco:{he:"נמל התעופה פיומיצ׳ינו – טרמינל 3", q:"Rome Fiumicino Airport Terminal 3", ll:[41.8003,12.2389], off:1, t:"אל על פועלת מטרמינל 3"},
   argentina:{he:"לארגו ארג׳נטינה", q:"Largo di Torre Argentina, Roma", ll:[41.8955,12.4767], t:"מקדשים מהתקופה הרפובליקנית ומושבת חתולים · 3 דק׳ מהמלון"},
-  pantheon:{he:"הפנתיאון", q:"Pantheon, Roma", ll:[41.8986,12.4769], t:"הכניסה בתשלום; הפיאצה שווה גם מבחוץ"},
+  pantheon:{he:"הפנתיאון", q:"Pantheon, Roma", ll:[41.8986,12.4769], t:"כניסה €7, כל יום 9:00–19:00; הפיאצה שווה גם מבחוץ"},
   salotto:{he:"Salotto 42", q:"Salotto 42, Piazza di Pietra 42, Roma", ll:[41.8999,12.4793], t:"בר קוקטיילים מול עמודי מקדש אדריאנוס"},
   daenzo:{he:"Da Enzo al 29", q:"Da Enzo al 29, Via dei Vascellari 29, Roma", ll:[41.8879,12.4757], t:"טרטוריה רומאית · ערב 19:30–23:00 · בלי הזמנות, מגיעים לתור לפני הפתיחה · סגור בראשון"},
   freni:{he:"Freni e Frizioni", q:"Freni e Frizioni, Via del Politeama 4, Roma", ll:[41.8916,12.4693], t:"בר אפריטיבו תוסס בטרסטוורה"},
@@ -195,7 +202,7 @@ const PL = {
   zuma:{he:"זומה – פאלאצו פנדי", q:"Zuma Rome, Via della Fontanella di Borghese 48, Roma", ll:[41.9038,12.4778], w:"https://zumarestaurant.com/en/rome", t:"מסעדה בקומה 4, רופטופ בקומה 5 · הכניסה משמאל לחנות פנדי · ערב 19:00–23:30 · הרופטופ מ-18:00 בלי הזמנה"},
   russie:{he:"Stravinskij Bar – Hotel de Russie", q:"Stravinskij Bar, Hotel de Russie, Via del Babuino 9, Roma", ll:[41.9100,12.4765], w:"https://www.roccofortehotels.com/hotels-and-resorts/hotel-de-russie/dining/stravinskij-bar/", t:"בר בחצר פנימית של מלון היסטורי ליד פיאצה דל פופולו · 10:00–01:00 · בלי בגדי ספורט"},
   margutta:{he:"ויה מרגוטה", q:"Via Margutta, Roma", ll:[41.9077,12.4807], t:"רחוב האמנים השקט, גלריות וחצרות מטופחות"},
-  jerry:{he:"The Jerry Thomas Project", q:"The Jerry Thomas Project, Vicolo Cellini 30, Roma", ll:[41.8985,12.4688], t:"ספיקאיזי מוכר · חובה להזמין מראש · דמי חבר €5 וסיסמה יומית מהאתר"},
+  jerry:{he:"The Jerry Thomas Project", q:"The Jerry Thomas Project, Vicolo Cellini 30, Roma", ll:[41.8985,12.4688], t:"ספיקאיזי מוכר · הזמנה בטלפון בלבד: +39 370 114 6287 (14:00–18:00) · מנוי במקום וסיסמה מהאתר"},
   doria:{he:"גלריה דוריה פמפילי", q:"Galleria Doria Pamphilj, Via del Corso 305, Roma", ll:[41.8980,12.4813], t:"ארמון פרטי עם קרוואג׳ו, ולסקז ואולם המראות · ראשון 10:00–20:00, כניסה אחרונה שעה לפני"},
   fori:{he:"הפורומים הקיסריים", q:"Via dei Fori Imperiali, Roma", ll:[41.8940,12.4870], t:"מוארים בערב · בדרך מהמרכז למונטי"},
   portaportese:{he:"שוק פורטה פורטזה", q:"Mercato di Porta Portese, Roma", ll:[41.8838,12.4740], t:"שוק הפשפשים, רק בראשון בבוקר · לשמור על הארנק"},
@@ -218,7 +225,7 @@ const EV = [];
 const ev = (d,t,p,ti,no,o) => EV.push(Object.assign({d,t,p,ti,no,k:"",dur:60}, o||{}));
 ev(0,"09:45",null,"טיסה LY383 לרומא","נתב״ג טרמינל 3 · מושבים 23J ו-23K · מזוודה אחת לכל אחד",{k:"f",dur:225,il:"10:45",doc:"flight",b:"flights"});
 ev(0,"13:30","fco","נחיתה בפיומיצ׳ינו","בביקורת הגבולות יש רישום ביומטרי חדש (EES), לקחת בחשבון זמן",{dur:45});
-ev(0,"14:30","hotel","מונית למלון","רק מוניות לבנות רשמיות מהתחנה · יש תעריף קבוע לתוך חומות העיר, לוודא עם הנהג לפני שיוצאים · בערך 45 דק׳",{k:"f",dur:45});
+ev(0,"14:30","hotel","מונית למלון","רק מוניות לבנות רשמיות מהתחנה · תעריף קבוע €55 לנסיעה עד תוך החומות, כולל הכול · בערך 45 דק׳",{k:"f",dur:45});
 ev(0,"15:15","hotel","צ׳ק-אין במלון","ביטול חינם עד 3.2 בחצות",{dur:60,doc:"hotel",b:"hotel"});
 ev(0,"16:30","argentina","הליכה: לארגו ארג׳נטינה והפנתיאון","3 דק׳ מהמלון, ומשם עוד 5 דק׳ לפנתיאון",{dur:50});
 ev(0,"17:30","salotto","אפריטיבו ב-Salotto 42","",{dur:60});
@@ -231,8 +238,8 @@ ev(1,"13:15","roscioli","צהריים ב-Roscioli Salumeria","",{dur:90,b:"rosci
 ev(1,"15:00","hotel","מנוחה במלון","",{dur:120});
 ev(1,"17:40","russie","אפריטיבו בחצר של Hotel de Russie","Stravinskij Bar · מונית קצרה או 30 דק׳ הליכה דרך הקורסו",{dur:55});
 ev(1,"18:45","margutta","הליכה בוויה מרגוטה לכיוון זומה","רחוב האמנים, ומשם דרך ויה דל קורסו · כ-15 דק׳",{dur:45});
-ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4 · אם בא לכם, עולים אחרי הארוחה לדרינק ברופטופ בקומה 5, בלי הזמנה",{dur:135,b:"zuma"});
-ev(1,"22:30","jerry","קוקטייל אחרון: The Jerry Thomas Project","ספיקאיזי, כ-15 דק׳ הליכה מזומה · חובה להזמין מראש",{k:"r",dur:75});
+ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4 · לבוש מסודר · אם בא לכם, עולים אחרי הארוחה לדרינק ברופטופ בקומה 5, בלי הזמנה",{dur:135,b:"zuma"});
+ev(1,"23:00","jerry","קוקטייל אחרון: The Jerry Thomas Project","ספיקאיזי, כ-15 דק׳ הליכה מזומה · הזמנה בטלפון בלבד · נפתח ב-22:00 או ב-23:00, לוודא בטלפון",{k:"r",dur:75});
 ev(2,"09:00","portaportese","שוק הפשפשים פורטה פורטזה","20 דק׳ הליכה מהמלון או טראם 8",{dur:90});
 ev(2,"10:45","smt","שיטוט בטרסטוורה","סנטה מריה בטרסטוורה והסמטאות סביבה",{dur:75});
 ev(2,"12:30","tiberina","הליכה לגטו דרך האי טיבריה","",{dur:20});
@@ -271,6 +278,34 @@ const CONFIRMED = [
   {id:"hotel", he:"Radisson Collection Roma Antica · 3 לילות", sub:"ביטול חינם עד 3.2 בחצות", docs:"hotel"}
 ];
 const isDone = id => !!DRAFT.done[id];
+/* pre-trip timeline: b = booking id (ticked in the bookings list), otherwise ticked per phone */
+const TL = [
+  {at:"2026-11-15", b:"zuma", he:"להזמין שולחן בזומה לשבת 6.2", u:"https://zumarestaurant.com/book?loc=rome", note:"חלון ההזמנות לא מפורסם: לבדוק באתר מה התאריך הרחוק ביותר שמוצע, או בטלפון +39 06 9926 6622"},
+  {at:"2026-12-26", b:"colonna", he:"כרטיסים לפאלאצו קולונה, שבת 6.2", u:"https://www.galleriacolonna.it/en/info", note:"מסלול קצר €15, מלא €25 · TicketOne או בקופה בשבת"},
+  {at:"2027-01-15", b:"roscioli", he:"שולחן ב-Roscioli Salumeria, שבת 13:15", u:"https://www.salumeriaroscioli.com"},
+  {at:"2027-01-15", b:"nonnabetta", he:"שולחן ב-Nonna Betta, ראשון 13:00", u:"https://www.nonnabetta.it"},
+  {at:"2027-01-15", b:"flavio", he:"שולחן ב-Flavio al Velavevodetto, שני 12:30", u:"https://www.ristorantevelavevodetto.it"},
+  {at:"2027-01-25", b:"insurance", he:"ביטוח נסיעות לשניים"},
+  {at:"2027-01-28", id:"hotelpick", he:"לבחור מלון אחד מתוך השלושה", note:"תזכורת תגיע גם לטלפון"},
+  {at:"2027-01-30", id:"adriano", he:"דדליין ביטול חינם: Adriano", note:"אחרי היום משלמים את המחיר המלא"},
+  {at:"2027-02-01", b:"kong", he:"להזמין את Drink Kong לראשון 21:30", u:"https://www.drinkkong.com"},
+  {at:"2027-02-01", id:"jerry", he:"להזמין את Jerry Thomas לשבת בלילה (אופציונלי)", note:"בטלפון בלבד: +39 370 114 6287, בין 14:00 ל-18:00"},
+  {at:"2027-02-01", id:"strikes", he:"לבדוק שאין שביתת תחבורה 5–8.2", u:"https://www.mit.gov.it/calendario-scioperi"},
+  {at:"2027-02-02", id:"uv", he:"דדליין ביטול חינם: U-Visionary"},
+  {at:"2027-02-03", id:"radisson", he:"דדליין ביטול חינם: Radisson"},
+  {at:"2027-02-03", id:"cash", he:"לעדכן שער אירו במחשבון ולהצטייד במעט מזומן"},
+  {at:"2027-02-04", id:"checkin", he:"צ׳ק-אין אונליין לטיסת אל על LY383", u:"https://www.elal.com", note:"נפתח 24 שעות לפני הטיסה, כלומר ב-4.2 ב-10:45"}
+].filter(t => !t.at.startsWith("__"));
+const tlDone = t => t.b ? isDone(t.b) : !!store.get("gr_tl",{})[t.id];
+const tlDays = t => Math.ceil((Date.parse(t.at+"T00:00:00+02:00") - Date.now())/86400000);
+function tlRow(t){
+  const d = tlDays(t), done = tlDone(t), key = t.b || t.id;
+  const when = done ? "✓ בוצע" : d < 0 ? "עבר התאריך" : d === 0 ? "היום" : d === 1 ? "מחר" : `בעוד ${d} ימים`;
+  const box = t.b ? `<input type="checkbox" id="tl-${key}" ${done?"checked":""} disabled>` : `<input type="checkbox" id="tl-${key}" data-tl="${key}" ${done?"checked":""}>`;
+  return `<div class="check${done?" done":""}">${box}<div style="flex:1;min-width:0"><label class="t" for="tl-${key}">${esc(t.he)}</label>
+    <div class="small muted">${t.at.slice(8,10)}.${+t.at.slice(5,7)} · <b style="color:${!done && d <= 7 ? "var(--red)" : "inherit"}">${when}</b>${t.note ? " · " + esc(t.note) : ""}</div>
+    ${t.u ? `<a class="small" href="${t.u}" target="_blank" rel="noopener">לביצוע ↗</a>` : ""}</div></div>`;
+}
 
 /* ============ FOOD ============ */
 const AREAS = [
@@ -320,10 +355,37 @@ const FOOD = [
 
 /* ============ CHANGES (banner hides after 48 h) ============ */
 const CHANGES = [
+  {at:"2026-11-04T12:45:00Z", he:"חדש: רשימת \"לפני הטיסה\" עם תאריכים, קו מסלול יומי במפה, תוכנית גשם לכל יום, מידע על תחבורה, אירועים ברומא ומילון לאיטלקית"},
   {at:"2026-11-04T11:30:00Z", he:"חדש באוכל: ארוחת בוקר ליד המלון – 7 בתי קפה, מאפיות ובראנץ׳"},
   {at:"2026-11-04T11:15:00Z", he:"עודכן: שבת – אפריטיבו בחצר של Hotel de Russie והליכה בוויה מרגוטה לפני זומה, וקוקטייל אחרון ב-Jerry Thomas • ראשון – גלריה דוריה פמפילי והליכה לאורך הפורומים בדרך למונטי • אוכל – קישורים ישירים לתפריטים"}
 ].filter(c => c.he);
 
+const RAIN = {"0": [{"he": "הפנתיאון מבפנים", "no": "כניסה €7, כל יום 9:00–19:00 · 5 דק׳ מהמלון", "q": "Pantheon, Roma"}, {"he": "פאלאצו אלטמפס", "no": "פסלים עתיקים בארמון מהרנסנס · שלישי–ראשון 9:00–19:00, €15, בלי הזמנה · ליד פיאצה נבונה", "q": "Palazzo Altemps, Roma", "w": "https://cultura.gov.it/luogo/museo-nazionale-romano-palazzo-altemps"}, {"he": "תערוכת קנדינסקי בפאלאצו בונפרטה", "no": "עד 14.2 · ליד פיאצה ונציה, 5 דק׳ מהמלון", "q": "Palazzo Bonaparte, Piazza Venezia 5, Roma", "w": "https://www.finestresullarte.info/musei-sedi-gallerie/palazzo-bonaparte"}], "1": [{"he": "גלריה בורגזה במקום האפריטיבו", "no": "ברניני וקרוואג׳ו · חובה להזמין משבצת של שעתיים, האחרונה ב-17:45 · €16 + €2 · טל׳ +39 06 32810", "q": "Galleria Borghese, Roma", "w": "https://galleriaborghese.cultura.gov.it/en/visita/info-biglietti/"}, {"he": "התערוכה Food. Il gusto nell'arte", "no": "אוכל באמנות, בקלויסטר של ברמנטה ליד נבונה · עד 29.3", "q": "Chiostro del Bramante, Roma"}], "2": [{"he": "המוזיאון היהודי ובית הכנסת הגדול במקום פורטה פורטזה", "no": "פתוח בראשון מ-10:00 (נסגר ב-16:30 או ב-19:00, לבדוק) · סגור בשבת · טל׳ 06 6840 0661 · ממש ליד Nonna Betta", "q": "Museo Ebraico di Roma, Via Catalana, Roma", "w": "https://museoebraico.roma.it"}], "3": [{"he": "המוזיאונים הקפיטוליניים במקום האוונטינו", "no": "פתוחים גם בשני, 9:30–19:30 · 8 דק׳ מהמלון", "q": "Musei Capitolini, Roma", "w": "https://museicapitolini.org/en/informazioni_pratiche/orari_e_indirizzi"}, {"he": "גלריה דוריה פמפילי", "no": "פתוחה גם בשני, 9:00–19:00 · אם לא הספקתם בראשון", "q": "Galleria Doria Pamphilj, Via del Corso 305, Roma"}]};
+const PHRASES = [
+  ["שלום (בוקר / ערב)","Buongiorno / Buonasera","בּוֹנְג׳וֹרְנוֹ / בּוֹנָסֵרָה"],
+  ["שולחן לשניים, בבקשה","Un tavolo per due, per favore","אוּן טָבוֹלוֹ פֶּר דוּאֶה, פֶּר פָבוֹרֶה"],
+  ["יש לנו הזמנה על שם גרושר","Abbiamo una prenotazione a nome Groshar","אַבְּיָאמוֹ אוּנָה פְּרֶנוֹטָצְיוֹנֶה אָ נוֹמֶה גרושר"],
+  ["מה אתה ממליץ?","Cosa ci consiglia?","קוֹזָה צִ׳י קוֹנְסִילְיָה?"],
+  ["בלי...","Senza...","סֶנְצָה..."],
+  ["מים בלי גז / עם גז","Acqua naturale / frizzante","אָקְוָוה נָטוּרָאלֶה / פְרִיצָנְטֶה"],
+  ["כוס יין אדום / לבן של הבית","Un bicchiere di rosso / bianco della casa","אוּן בִּיקְיֶירֶה דִי רוֹסוֹ / בְּיָאנְקוֹ דֶלָה קָאזָה"],
+  ["אפשר את החשבון?","Il conto, per favore","אִיל קוֹנְטוֹ, פֶּר פָבוֹרֶה"],
+  ["אפשר לשלם בכרטיס?","Posso pagare con la carta?","פּוֹסוֹ פָּגָארֶה קוֹן לָה קַרְטָה?"],
+  ["איפה השירותים?","Dov'è il bagno?","דוֹבֶה אִיל בָּנְיוֹ?"],
+  ["זה הכול, תודה","Basta così, grazie","בָּסְטָה קוֹזִי, גְרָצְיֶה"],
+  ["תודה רבה / בבקשה","Grazie mille / Prego","גְרָצְיֶה מִילֶה / פְּרֶגוֹ"]
+];
+const COFFEE = [
+  ["אספרסו","Un caffè"],["אספרסו עם טיפת חלב","Un caffè macchiato"],["קפוצ׳ינו (רק בבוקר)","Un cappuccino"],["אספרסו כפול","Un caffè doppio"],["קפה ארוך, כמו אמריקנו","Un caffè americano"]
+];
+const TIPS = [
+  "קופרטו: בחשבון יש לפעמים שורה של €2–4 לאדם על לחם ושירות. זה חוקי, ומופיע בתפריט.",
+  "טיפ: לא חובה. מעגלים למעלה, או 5–10% על שירות טוב. אם כתוב servizio incluso, השירות כבר בחשבון.",
+  "קפה: ליד הבר (al banco) זול יותר מאשר בשולחן. במקומות עמוסים משלמים קודם בקופה ונותנים את הקבלה לבריסטה.",
+  "קפוצ׳ינו שותים בבוקר. אחרי ארוחה מזמינים אספרסו.",
+  "מים: במסעדות מזמינים בקבוק. ברחוב יש ברזיות עם מי שתייה (nasoni), בחינם.",
+  "ארוחת ערב מתחילה בדרך כלל ב-20:00 ומאוחר יותר, ובהרבה מטבחים ההזמנה האחרונה ב-22:30–23:00."
+];
 const PACK = ["דרכונים (בתוקף 6 חודשים לפחות)","כרטיסי אשראי ומעט מזומן באירו","ביטוח נסיעות","מתאם לשקע איטלקי","מטען וסוללה ניידת","מטרייה מתקפלת","נעלי הליכה נוחות","מעיל ושכבות","בגדים אלגנטיים לערב בזומה","כיסוי כתפיים לכנסיות","אפליקציית מוניות","תרופות קבועות"];
 
 /* ============ HELPERS ============ */
@@ -461,8 +523,8 @@ function viewNow(){
     } else parts.push(`<section class="sec"><div class="panel">זהו, הטיול נגמר. נסיעה טובה הביתה.</div></section>`);
   } else if(ph === "before"){
     const nb = EV.find(e => e.b === "zuma");
-    const open = openBookings();
-    if(open.length) parts.push(`<section class="sec"><h2>עוד להזמין (${open.length})</h2><div class="panel list">${open.slice(0,4).map(b => `<div class="row" style="justify-content:space-between"><span>${b.urgent ? '<span class="urg">דחוף · </span>' : ""}${esc(b.he)}</span>${b.u ? `<a class="btn ghost sm" href="${b.u}" target="_blank" rel="noopener">להזמנה ↗</a>` : ""}</div>`).join("")}<a href="#more" class="small">לכל ההזמנות ←</a></div></section>`);
+    const next = TL.filter(t => !tlDone(t)).sort((a,b) => a.at.localeCompare(b.at)).slice(0,4);
+    if(next.length) parts.push(`<section class="sec"><h2>הבא בתור לפני הטיסה</h2><div class="panel">${next.map(tlRow).join("")}<a href="#more" class="small">לכל הרשימה ←</a></div></section>`);
     parts.push(`<section class="sec"><h2>מזג אוויר</h2>${wxBlock()}</section>`);
     parts.push(`<section class="sec"><h2>הבא בתור</h2>${evCard(nb)}</section>`);
     const rec = EV.find(e => e.p === "russie");
@@ -481,7 +543,9 @@ function dayList(i){
   const list = EV.filter(e => e.d === i);
   let html = "";
   list.forEach((e,j) => { if(j){ const prev = [...list.slice(0,j)].reverse().find(x => x.k !== "r") || list[j-1]; html += gapLine(prev, e); } html += evCard(e); });
-  return `<div class="daytitle">${esc(DAYS[i].he)}</div><div class="small muted" style="margin-bottom:10px">${esc(DAYS[i].t)}</div><div class="list">${html}</div>`;
+  const rain = (RAIN[i]||[]);
+  const rainBox = rain.length ? `<details class="rec fold" style="margin-bottom:10px"><summary>☔ תוכנית ב׳ אם יורד גשם</summary><div class="list" style="margin-top:8px">${rain.map(r => `<div><div style="font-weight:700">${esc(r.he)}</div><div class="small muted">${esc(r.no)}</div><div class="acts" style="margin-top:6px">${r.q ? `<a class="btn red sm" href="${mapsDir(r)}" target="_blank" rel="noopener">🧭 הגעה</a>` : ""}${r.w ? `<a class="btn ghost sm" href="${r.w}" target="_blank" rel="noopener">אתר ↗</a>` : ""}</div></div>`).join("")}</div></details>` : "";
+  return `<div class="daytitle">${esc(DAYS[i].he)}</div><div class="small muted" style="margin-bottom:10px">${esc(DAYS[i].t)}</div>${rainBox}<div class="list">${html}</div>`;
 }
 function searchResults(q){
   q = q.trim().toLowerCase();
@@ -536,17 +600,23 @@ function viewMap(){
     return `<g class="pin" data-place="${p.k}" tabindex="0" role="button" aria-label="${esc(PL[p.k].he)}">${lead}<circle cx="${f(p.x)}" cy="${f(p.y)}" r="11" fill="${DCOL[e.d]}" stroke="#fff" stroke-width="2"/><text x="${f(p.x)}" y="${f(p.y+4)}" text-anchor="middle">${i+1}</text></g>`; });
   const foods = MAPFOOD ? FOOD.map((f,i) => { const [x,y] = px(f.ll); return `<g class="pin" data-food="${i}" tabindex="0" role="button" aria-label="${esc(f.n)}"><rect x="${(x-6).toFixed(1)}" y="${(y-6).toFixed(1)}" width="12" height="12" fill="#E2AF4A" stroke="#231C17" stroke-width="1.5" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/></g>`; }).join("") : "";
   const [hx,hy] = px(PL.hotel.ll);
+  let route = "";
+  if(MAPDAY !== "all"){
+    const pos = {hotel:[hx,hy]}; P.forEach(p => pos[p.k] = [p.x,p.y]);
+    const seq = []; EV.filter(e => e.d === +MAPDAY && e.p && !PL[e.p].off).forEach(e => { if(seq[seq.length-1] !== e.p) seq.push(e.p); });
+    if(seq.length > 1) route = `<polyline points="${seq.map(k => pos[k].map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${DCOL[+MAPDAY]}" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+  }
   const list = keys.map((k,i) => `<button type="button" class="chip" data-place="${k}" style="text-align:right">${i+1}. ${esc(PL[k].he)}</button>`).join("");
   return `<section class="sec"><div class="chips" role="group" aria-label="סינון לפי יום"><button type="button" class="chip" data-mapday="all" aria-pressed="${MAPDAY==="all"}">כל הימים</button>${DAYS.map((d,i) => `<button type="button" class="chip" data-mapday="${i}" aria-pressed="${MAPDAY===String(i)}">${esc(d.short)}</button>`).join("")}<button type="button" class="chip" id="mapFood" aria-pressed="${MAPFOOD}">◆ מסעדות</button></div></section>
   <section class="sec"><div class="mapwrap"><svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="מפה סכמטית של מרכז רומא">
     <rect width="${MW}" height="${MH}" fill="#EFE0C0"/>
     <path d="${river}" fill="none" stroke="#9DB7C4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="${px([41.9045,12.4655])[0]}" y="${px([41.9045,12.4655])[1]}" font-size="11" fill="#4A6A7A" font-style="italic">Tevere</text>
-    ${foods}${pins.join("")}
+    ${route}${foods}${pins.join("")}
     <g class="pin" data-place="hotel" tabindex="0" role="button" aria-label="המלון"><rect x="${(hx-12).toFixed(1)}" y="${(hy-12).toFixed(1)}" width="24" height="24" rx="3" fill="#231C17" stroke="#E2AF4A" stroke-width="2"/><text x="${hx.toFixed(1)}" y="${(hy+4).toFixed(1)}" text-anchor="middle" style="fill:#E2AF4A">H</text></g>
   </svg></div>
   <div class="legend">${DAYS.map((d,i) => `<span><i style="background:${DCOL[i]}"></i>${esc(d.short)}</span>`).join("")}<span><i style="background:#231C17;border-radius:2px"></i>מלון</span>${MAPFOOD ? `<span><i style="background:#E2AF4A;border-radius:0"></i>אוכל</span>` : ""}</div>
-  <div class="small muted" style="margin-top:4px">מפה סכמטית. לחיצה על נקודה פותחת פרטים והגעה בגוגל מפות.</div></section>
+  <div class="small muted" style="margin-top:4px">מפה סכמטית. ${MAPDAY === "all" ? "בוחרים יום כדי לראות את המסלול שלו כקו." : "הקו המקווקו הוא סדר המסלול של היום."} לחיצה על נקודה פותחת פרטים והגעה בגוגל מפות.</div></section>
   <section class="sec"><div class="chips">${list}</div></section>`;
 }
 
@@ -572,9 +642,31 @@ function viewMore(){
   const pack = PACK.map((p,i) => `<div class="check${packS[i]?" done":""}"><input type="checkbox" id="pk-${i}" data-pack="${i}" ${packS[i]?"checked":""}><label class="t" for="pk-${i}">${esc(p)}</label></div>`).join("");
   const rate = store.get("gr_rate", 3.9);
   return `
+  <section class="sec"><h2>📋 לפני הטיסה</h2><div class="panel">${[...TL].sort((a,b) => a.at.localeCompare(b.at)).map(tlRow).join("")}</div><div class="small muted" style="margin-top:6px">פריטי הזמנה מסומנים ברשימת "עוד להזמין". את השאר מסמנים כאן, והסימון נשמר בטלפון.</div></section>
   <section class="sec"><h2>הזמנות</h2><div class="panel">${conf}</div></section>
   <section class="sec"><h2>עוד להזמין</h2><div class="panel">${book}</div>${CAN_EDIT ? "" : `<div class="small muted" style="margin-top:6px">סימון ושמירה זמינים בגרסת העריכה ב-Claude.</div>`}</section>
   ${CAN_EDIT ? `<section class="sec"><h2>הודעה בראש המסך</h2><label class="small muted" for="annIn">תופיע במסך "עכשיו"</label><textarea class="field" id="annIn" rows="2">${esc(DRAFT.announce||"")}</textarea></section>` : ""}
+  <section class="sec"><h2>🚕 תחבורה</h2><details class="panel fold"><summary>מוניות</summary><dl class="kv" style="margin-top:8px">
+    <dt>מונית עירונית</dt><dd>060609</dd><dt>Radio Taxi</dt><dd>06 3570</dd><dt>Pronto Taxi</dt><dd>06 6645</dd><dt>Samarcanda (24 שע׳)</dt><dd>06 5551</dd></dl>
+    <div class="small" style="margin-top:8px">מפיומיצ׳ינו לתוך החומות: <b>תעריף קבוע €55</b> לנסיעה, כולל הכול. רק מוניות לבנות רשמיות. אפליקציה: FREE NOW.</div></details>
+    <details class="panel fold" style="margin-top:8px"><summary>מטרו, אוטובוס וטראם</summary><ul class="small" style="margin:8px 0 0;padding-right:18px">
+    <li style="margin-bottom:6px">משלמים בהצמדת כרטיס אשראי ללא מגע או טלפון (Tap&amp;Go), בשער המטרו ובקורא שבאוטובוס ובטראם. מצמידים בכל עלייה.</li>
+    <li style="margin-bottom:6px">נסיעה: €1.50 ל-100 דקות (כניסה אחת למטרו, ואוטובוסים בלי הגבלה). תקרה יומית €8.50 באותו כרטיס.</li>
+    <li>כל אחד מצמיד כרטיס משלו.</li></ul></details>
+    <details class="panel fold" style="margin-top:8px"><summary>שביתות</summary><div class="small" style="margin-top:8px">שביתות תחבורה באיטליה נפוצות ומתפרסמות מראש. לבדוק כמה ימים לפני הטיסה: <a href="https://www.mit.gov.it/calendario-scioperi" target="_blank" rel="noopener">לוח השביתות של משרד התחבורה ↗</a></div></details></section>
+  <section class="sec"><h2>🎭 מה קורה ברומא 5–8.2</h2><div class="panel list">
+    <div><b>סוף שבוע של קרנבל</b><div class="small muted">אין כבר קרנבל רומאי גדול, אבל במאפיות יש פראפה וקסטניולה.</div></div>
+    <div><b>בלט: Terza Sinfonia di Mahler</b> · האופרה של רומא<div class="small muted">שישי 20:00, שבת 18:00, ראשון 16:30 · כוריאוגרפיה של ג׳ון נוימאייר</div><a class="small" href="https://www.operaroma.it/en/shows/terza-sinfonia-di-mahler/" target="_blank" rel="noopener">פרטים וכרטיסים ↗</a></div>
+    <div><b>התערוכה Food. Il gusto nell'arte</b> · Chiostro del Bramante<div class="small muted">אוכל באמנות, ליד פיאצה נבונה · עד 29.3</div></div>
+    <div><b>פונטורמו</b> · Scuderie del Quirinale<div class="small muted">היום האחרון של התערוכה הוא ראשון 7.2, צפוי עומס</div><a class="small" href="https://www.finestresullarte.info/musei-sedi-gallerie/scuderie-del-quirinale" target="_blank" rel="noopener">פרטים ↗</a></div>
+    <div><b>קנדינסקי</b> · Palazzo Bonaparte<div class="small muted">ליד פיאצה ונציה, 5 דק׳ מהמלון · עד 14.2</div><a class="small" href="https://www.finestresullarte.info/musei-sedi-gallerie/palazzo-bonaparte" target="_blank" rel="noopener">פרטים ↗</a></div>
+    <div><b>דיוקנאות הפאיום</b> · מוזיאון אָרָה פאצ׳יס<div class="small muted">פתוח כל יום, גם בשני · 9:30–19:30</div><a class="small" href="https://arapacis.it/en/node/2149" target="_blank" rel="noopener">פרטים ↗</a></div>
+    <div><b>כדורגל: רומא נגד טורינו</b> · סטאדיו אולימפיקו<div class="small muted">ראשון 7.2 · השעה עוד לא נקבעה, והתאריך עשוי לזוז</div></div>
+    <div><b>רוגבי: סקוטלנד נגד איטליה</b> · שש האומות<div class="small muted">שבת 6.2, באדינבורו · אפשר לראות בפאב, השעה עוד לא פורסמה</div></div>
+  </div></section>
+  <section class="sec"><h2>🇮🇹 איטלקית לשולחן</h2><details class="panel fold"><summary>משפטים שימושיים</summary><div class="list" style="margin-top:8px">${PHRASES.map(([he,it,pr]) => `<div class="phr"><div class="small muted">${esc(he)}</div><div class="itl" lang="it" dir="ltr">${esc(it)}</div><div class="small">${esc(pr)}</div></div>`).join("")}</div></details>
+    <details class="panel fold" style="margin-top:8px"><summary>להזמין קפה</summary><div class="list" style="margin-top:8px">${COFFEE.map(([he,it]) => `<div class="phr"><div class="small muted">${esc(he)}</div><div class="itl" lang="it" dir="ltr">${esc(it)}</div></div>`).join("")}</div></details>
+    <details class="panel fold" style="margin-top:8px"><summary>טיפים: קופרטו, טיפ וקפה</summary><ul class="small" style="margin:8px 0 0;padding-right:18px">${TIPS.map(t => `<li style="margin-bottom:6px">${esc(t)}</li>`).join("")}</ul></details></section>
   <section class="sec"><h2>🆘 חירום</h2><div class="panel"><dl class="kv">
     <dt>חירום באיטליה</dt><dd>112</dd>
     <dt>שגרירות ישראל</dt><dd>+39 06 3619 8586</dd>
@@ -773,6 +865,7 @@ function wire(v){
   v.querySelectorAll("[data-book]").forEach(c => c.onchange = () => { DRAFT.done[c.dataset.book] = c.checked; c.closest(".check").classList.toggle("done", c.checked); renderSaveBar(); });
   v.querySelectorAll("[data-note]").forEach(i => i.oninput = () => { const k = i.dataset.note; if(i.value.trim()) DRAFT.notes[k] = i.value.trim(); else delete DRAFT.notes[k]; renderSaveBar(); });
   const an = v.querySelector("#annIn"); if(an) an.oninput = () => { DRAFT.announce = an.value.trim(); renderSaveBar(); };
+  v.querySelectorAll("[data-tl]").forEach(c => c.onchange = () => { const s = store.get("gr_tl",{}); s[c.dataset.tl] = c.checked; store.set("gr_tl", s); renderView(); });
   v.querySelectorAll("[data-pack]").forEach(c => c.onchange = () => { const s = store.get("gr_pack",{}); s[c.dataset.pack] = c.checked; store.set("gr_pack", s); c.closest(".check").classList.toggle("done", c.checked); });
   v.querySelectorAll("[data-me]").forEach(b => b.onclick = () => { store.set("gr_me", b.dataset.me); renderView(); });
   const e = $("eur"), i = $("ils"), r = $("rate");
