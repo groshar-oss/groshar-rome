@@ -211,6 +211,19 @@ const PL = {
   jerry:{he:"The Jerry Thomas Project", q:"The Jerry Thomas Project, Vicolo Cellini 30, Roma", ll:[41.8985,12.4688], t:"ספיקאיזי מוכר · הזמנה בטלפון בלבד: +39 370 114 6287 (14:00–18:00) · מנוי במקום וסיסמה מהאתר"},
   doria:{he:"גלריה דוריה פמפילי", q:"Galleria Doria Pamphilj, Via del Corso 305, Roma", ll:[41.8980,12.4813], t:"ארמון פרטי עם קרוואג׳ו, ולסקז ואולם המראות · ראשון 10:00–20:00, כניסה אחרונה שעה לפני"},
   fori:{he:"הפורומים הקיסריים", q:"Via dei Fori Imperiali, Roma", ll:[41.8940,12.4870], t:"מוארים בערב · בדרך מהמרכז למונטי"},
+  navona:{he:"פיאצה נבונה ו-Via dei Coronari", q:"Piazza Navona, Roma", ll:[41.8992,12.4731], t:"הכיכר והמזרקות של ברניני, ומשם רחוב חנויות העתיקות והבוטיקים · בלי הזמנה"},
+  ignazio:{he:"כנסיית סנט׳ איגנציו", q:"Chiesa di Sant'Ignazio di Loyola, Roma", ll:[41.8990,12.4797], t:"תקרת אשליה של אנדראה פוצו · כניסה חופשית, כל יום 9:00–23:30 · מראה במעבר האמצעי, ומטבע של €1 מדליק את התאורה"},
+  governo:{he:"Via del Governo Vecchio", q:"Via del Governo Vecchio, Roma", ll:[41.8984,12.4703], t:"וינטג׳, בוטיקים קטנים ומעצבים מקומיים, ליד נבונה"},
+  trevi:{he:"מזרקת טרווי", q:"Fontana di Trevi, Roma", ll:[41.9009,12.4833], t:"כניסה לאגן €2 בין 9:00 ל-22:00 · אחרי 22:00 בלי כרטיס ופחות עמוס"},
+  shopping:{he:"Via Condotti, Via del Corso ו-Via del Babuino", q:"Via dei Condotti, Roma", ll:[41.9055,12.4800], t:"אזור הקניות המרכזי: מותגים ב-Condotti, רשתות ב-Corso, עיצוב ועתיקות ב-Babuino · בשבת פתוח"},
+  pincio:{he:"טרסת הפינצ׳ו", q:"Terrazza del Pincio, Roma", ll:[41.9112,12.4785], t:"תצפית חינם מעל פיאצה דל פופולו · שקיעה בסביבות 17:30"},
+  gianicolo:{he:"גבעת הג׳ניקולו", q:"Piazzale Giuseppe Garibaldi, Roma", ll:[41.8915,12.4615], t:"התצפית הטובה ביותר על העיר, חינם · 15 דק׳ עלייה מטרסטוורה · בצהריים יורים תותח"},
+  tartarughe:{he:"מזרקת הצבים", q:"Fontana delle Tartarughe, Roma", ll:[41.8939,12.4776], t:"מזרקה קטנה ומקסימה בפיאצה מאטיי, בגטו"},
+  campidoglio:{he:"מרפסת הקפיטול מעל הפורום", q:"Terrazza del Campidoglio, Via del Campidoglio, Roma", ll:[41.8929,12.4836], t:"מאחורי הכיכר של מיכלאנג׳לו, תצפית חינם על הפורום הרומאי המואר"},
+  boschetto:{he:"הבוטיקים של מונטי", q:"Via del Boschetto, Roma", ll:[41.8968,12.4910], t:"Via del Boschetto ו-Via dei Serpenti: וינטג׳, תכשיטים ומעצבים · חלק מהחנויות פתוחות בראשון אחה״צ"},
+  campofiori:{he:"שוק קמפו דה פיורי", q:"Campo de' Fiori, Roma", ll:[41.8956,12.4722], t:"שוק פתוח, שני–שבת בבוקר · 5 דק׳ מהמלון"},
+  cemetery:{he:"הפירמידה והבית הקברות הלא-קתולי", q:"Cimitero Acattolico, Via Caio Cestio 6, Roma", ll:[41.8760,12.4800], t:"גן שקט עם קברי קיטס ושלי והחתולים של הפירמידה · שני–שבת 9:00–17:00, כניסה אחרונה 16:30"},
+  volpetti:{he:"Volpetti", q:"Volpetti, Via Marmorata 47, Roma", ll:[41.8788,12.4760], t:"מעדנייה ותיקה בטסטצ׳ו: גבינות, נקניקים ושמן זית למזכרת, אורזים ואקום לטיסה · לבדוק שעות"},
   portaportese:{he:"שוק פורטה פורטזה", q:"Mercato di Porta Portese, Roma", ll:[41.8838,12.4740], t:"שוק הפשפשים, רק בראשון בבוקר · לשמור על הארנק"},
   smt:{he:"סנטה מריה בטרסטוורה", q:"Basilica di Santa Maria in Trastevere, Roma", ll:[41.8894,12.4699], t:"פסיפסי זהב מהמאה ה-12 · כניסה חופשית"},
   tiberina:{he:"האי טיבריה", q:"Isola Tiberina, Roma", ll:[41.8906,12.4775], t:"הגשר העתיק בין טרסטוורה לגטו"},
@@ -266,7 +279,23 @@ ev(3,"17:15","aranci","שקיעה מגן התפוזים","בסביבות 17:30",
 ev(3,"18:10","hotel","איסוף המזוודות מהמלון","",{dur:20});
 ev(3,"18:30","fco","מונית לשדה","בשעות העומס 45–60 דק׳ · להגיע כ-3 שעות לפני הטיסה",{k:"f",dur:60});
 ev(3,"22:10","fco","טיסה LY384 הביתה","מושבים 22J ו-22K · נחיתה 02:30 שעון ישראל",{k:"f",dur:200,doc:"flight",b:"flights"});
-EV.forEach((e,i) => { e.i = i; const [h,m] = e.t.split(":").map(Number); const [y,mo,dd] = DAYS[e.d].date.split("-").map(Number); e.ts = Date.UTC(y,mo-1,dd,h-1,m); });
+ev(0,"16:30","navona","או: פיאצה נבונה ו-Via dei Coronari","במקום לארגו ארג׳נטינה · 10 דק׳ מהמלון",{k:"r",dur:50});
+ev(0,"17:15","ignazio","בדרך: תקרת סנט׳ איגנציו","50 מטר מ-Salotto 42 · כניסה חופשית",{k:"r",dur:15});
+ev(0,"16:40","governo","קניות: Via del Governo Vecchio","וינטג׳ ובוטיקים, ליד נבונה",{k:"r",dur:40});
+ev(1,"12:00","trevi","3 דק׳ מקולונה: מזרקת טרווי","כרטיס €2 לאגן · או לחזור בלילה, ראו 22:20",{k:"r",dur:15});
+ev(1,"15:00","shopping","במקום מנוחה: קניות","Via del Corso, Via Condotti, Via del Babuino · 15 דק׳ מהמלון",{k:"r",dur:120});
+ev(1,"16:55","pincio","שקיעה מטרסת הפינצ׳ו","5 דק׳ מהבר של Hotel de Russie · חינם",{k:"r",dur:35});
+ev(1,"22:20","trevi","טרווי בלילה","8 דק׳ מזומה · אחרי 22:00 בלי כרטיס וכמעט ריק",{k:"r",dur:20});
+ev(2,"11:30","gianicolo","תצפית מהג׳ניקולו","15 דק׳ עלייה מסנטה מריה בטרסטוורה · חינם",{k:"r",dur:35});
+ev(2,"14:50","tartarughe","מזרקת הצבים","2 דק׳ מ-Boccione",{k:"r",dur:10});
+ev(2,"18:20","campidoglio","הפורום המואר מהקפיטול","בדרך מדוריה פמפילי למונטי · חינם",{k:"r",dur:20});
+ev(2,"18:45","boschetto","קניות במונטי לפני הארוחה","הבוטיקים ב-Via del Boschetto, ממש ליד המסעדה",{k:"r",dur:40});
+ev(3,"09:15","campofiori","לפני הצ׳ק-אאוט: שוק קמפו דה פיורי","5 דק׳ מהמלון",{k:"r",dur:25});
+ev(3,"12:05","volpetti","קניות אוכל למזכרת: Volpetti","2 דק׳ מהשוק · אורזים ואקום לטיסה",{k:"r",dur:20});
+ev(3,"14:35","cemetery","הפירמידה והבית הקברות הלא-קתולי","7 דק׳ מ-Flavio · עד 17:00, כניסה אחרונה 16:30",{k:"r",dur:25});
+EV.forEach(e => { const [h,m] = e.t.split(":").map(Number); const [y,mo,dd] = DAYS[e.d].date.split("-").map(Number); e.ts = Date.UTC(y,mo-1,dd,h-1,m); });
+EV.sort((a,b) => a.ts - b.ts || (a.k === "r") - (b.k === "r"));
+EV.forEach((e,i) => e.i = i);
 
 /* ============ BOOKINGS ============ */
 const BOOK = [
@@ -361,6 +390,7 @@ const FOOD = [
 
 /* ============ CHANGES (banner hides after 48 h) ============ */
 const CHANGES = [
+  {at:"2026-11-04T20:20:00Z", he:"לו״ז: נוספו 14 המלצות בלי הזמנה – תצפיות, מזרקות ואזורי קניות בכל יום · טרווי אחרי 22:00 בלי כרטיס"},
   {at:"2026-11-04T12:45:00Z", he:"חדש: רשימת \"לפני הטיסה\" עם תאריכים, קו מסלול יומי במפה, תוכנית גשם לכל יום, מידע על תחבורה, אירועים ברומא ומילון לאיטלקית"},
   {at:"2026-11-04T11:30:00Z", he:"חדש באוכל: ארוחת בוקר ליד המלון – 7 בתי קפה, מאפיות ובראנץ׳"},
   {at:"2026-11-04T11:15:00Z", he:"עודכן: שבת – אפריטיבו בחצר של Hotel de Russie והליכה בוויה מרגוטה לפני זומה, וקוקטייל אחרון ב-Jerry Thomas • ראשון – גלריה דוריה פמפילי והליכה לאורך הפורומים בדרך למונטי • אוכל – קישורים ישירים לתפריטים"}
@@ -574,7 +604,7 @@ function viewSchedule(){
 }
 
 /* ============ MAP (schematic, drawn here; real maps open in Google) ============ */
-const BB = {la0:41.8725, la1:41.9065, lo0:12.4625, lo1:12.5015};
+const BB = {la0:41.8725, la1:41.9130, lo0:12.4590, lo1:12.5015};
 const MW = 360, MH = Math.round(360 * ((BB.la1-BB.la0)*111) / ((BB.lo1-BB.lo0)*82.7));
 const px = ll => [ (BB.lo1 - ll[1])/(BB.lo1-BB.lo0)*0 + (ll[1]-BB.lo0)/(BB.lo1-BB.lo0)*MW, (BB.la1-ll[0])/(BB.la1-BB.la0)*MH ];
 const TIBER = [[41.9075,12.4700],[41.9040,12.4688],[41.9028,12.4662],[41.9005,12.4648],[41.8985,12.4660],[41.8960,12.4680],[41.8932,12.4712],[41.8912,12.4752],[41.8900,12.4780],[41.8870,12.4790],[41.8840,12.4770],[41.8805,12.4740],[41.8775,12.4712],[41.8720,12.4688]];
@@ -609,7 +639,7 @@ function viewMap(){
   let route = "";
   if(MAPDAY !== "all"){
     const pos = {hotel:[hx,hy]}; P.forEach(p => pos[p.k] = [p.x,p.y]);
-    const seq = []; EV.filter(e => e.d === +MAPDAY && e.p && !PL[e.p].off).forEach(e => { if(seq[seq.length-1] !== e.p) seq.push(e.p); });
+    const seq = []; EV.filter(e => e.d === +MAPDAY && e.p && !PL[e.p].off && e.k !== "r").forEach(e => { if(seq[seq.length-1] !== e.p) seq.push(e.p); });
     if(seq.length > 1) route = `<polyline points="${seq.map(k => pos[k].map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${DCOL[+MAPDAY]}" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
   }
   const list = keys.map((k,i) => `<button type="button" class="chip" data-place="${k}" style="text-align:right">${i+1}. ${esc(PL[k].he)}</button>`).join("");
@@ -622,7 +652,7 @@ function viewMap(){
     <g class="pin" data-place="hotel" tabindex="0" role="button" aria-label="המלון"><rect x="${(hx-12).toFixed(1)}" y="${(hy-12).toFixed(1)}" width="24" height="24" rx="3" fill="#231C17" stroke="#E2AF4A" stroke-width="2"/><text x="${hx.toFixed(1)}" y="${(hy+4).toFixed(1)}" text-anchor="middle" style="fill:#E2AF4A">H</text></g>
   </svg></div>
   <div class="legend">${DAYS.map((d,i) => `<span><i style="background:${DCOL[i]}"></i>${esc(d.short)}</span>`).join("")}<span><i style="background:#231C17;border-radius:2px"></i>מלון</span>${MAPFOOD ? `<span><i style="background:#E2AF4A;border-radius:0"></i>אוכל</span>` : ""}</div>
-  <div class="small muted" style="margin-top:4px">מפה סכמטית. ${MAPDAY === "all" ? "בוחרים יום כדי לראות את המסלול שלו כקו." : "הקו המקווקו הוא סדר המסלול של היום."} לחיצה על נקודה פותחת פרטים והגעה בגוגל מפות.</div></section>
+  <div class="small muted" style="margin-top:4px">מפה סכמטית. ${MAPDAY === "all" ? "בוחרים יום כדי לראות את המסלול שלו כקו." : "הקו המקווקו הוא המסלול המתוכנן של היום, והנקודות שמחוץ לו הן המלצות."} לחיצה על נקודה פותחת פרטים והגעה בגוגל מפות.</div></section>
   <section class="sec"><div class="chips">${list}</div></section>`;
 }
 
