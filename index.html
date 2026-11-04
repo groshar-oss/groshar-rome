@@ -1,0 +1,765 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8E2A22"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="רומא"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Roma Groshar 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap">
+<style id="app-style">
+/* Layout: one phone column; fresco-red header band with an ochre meander under it, plaster ground, framed panels like wall paintings. Single deliberate light look. */
+:root{
+  --red:#8E2A22; --red-d:#6A1E18; --ochre:#E2AF4A; --ochre-d:#7A5A1A; --ink:#231C17;
+  --plaster:#F3E6CC; --panel:#FBF4E6; --cream:#F8EBD3; --muted:#4A3E35; --soft:#EBCFC9;
+  --dash:#A9822F; --ok:#2F6B3A; --warn:#9A4A0E; --line:#D9C6A3;
+  --d0:#8E2A22; --d1:#7A5A1A; --d2:#2F6B3A; --d3:#2F5A8A;
+  --f-disp:'Secular One','Assistant',Arial,sans-serif;
+  --f-body:'Assistant',Arial,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--plaster);color:var(--ink)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.45}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:96px}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--red);color:var(--cream)}
+.top .in{padding-block:18px 18px}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top .brand{font-family:var(--f-disp);font-size:18px;letter-spacing:.02em}
+.sos{min-height:44px;padding:0 16px;border-radius:4px;border:2px solid var(--cream);background:var(--ink);color:var(--cream);font-weight:700;cursor:pointer}
+.hero{display:flex;align-items:flex-end;gap:14px;margin-top:16px}
+.hero .big{font-family:var(--f-disp);font-size:92px;line-height:.85;color:var(--ochre);font-variant-numeric:tabular-nums}
+.hero h1{font-size:22px}
+.hero .sub{font-size:13px;color:var(--soft)}
+.hero-acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 14px;border-radius:4px;border:0;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:14px}
+.btn.gold{background:var(--ochre);color:var(--ink)}
+.btn.line{background:transparent;border:2px solid var(--ochre);color:var(--cream)}
+.btn.red{background:var(--red);color:var(--cream)}
+.btn.ink{background:var(--ink);color:var(--cream)}
+.btn.ghost{background:var(--panel);border:2px solid var(--ink);color:var(--ink)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:13px}
+.hero-acts .btn{flex:1 1 140px}
+.meander{display:block;width:100%;height:14px}
+.sec{margin-top:18px}
+.sec>h2{font-size:20px;color:var(--red);margin-bottom:8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:4px;padding:14px}
+.rec{border:2px dashed var(--dash);border-radius:4px;padding:12px 14px;background:transparent}
+.rec .lab{font-size:12px;font-weight:700;color:var(--ochre-d)}
+.near{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.near a{min-height:64px;border:2px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.near a span{font-size:20px;line-height:1}
+.ev{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ev .tm{background:var(--ink);color:var(--ochre);padding:6px 8px;border-radius:2px;text-align:center;min-width:62px;font-family:var(--f-disp);font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ev .tm small{display:block;font-family:var(--f-body);font-size:11px;color:var(--cream);font-weight:600}
+.ev .bd{flex:1;min-width:0}
+.ev .ti{font-weight:700;font-size:16px}
+.ev .no{font-size:13px;color:var(--muted);margin-top:2px}
+.ev .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ev.rec .tm{background:transparent;color:var(--ochre-d);border:2px solid var(--dash)}
+.ev.rec .tm small{color:var(--ochre-d)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:700}
+.tag.need{background:#F6D7CF;color:var(--red-d)}
+.tag.done{background:#D6E8D3;color:var(--ok)}
+.tag.fl{background:var(--cream);color:var(--ink);border:1px solid var(--line)}
+.gap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:6px 4px 6px 0;margin-right:30px;border-right:2px dotted var(--line)}
+.gap.bad{color:var(--warn);font-weight:700}
+.list{display:flex;flex-direction:column;gap:10px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.days button{flex:1 0 auto;min-height:48px;padding:4px 12px;border-radius:4px;border:2px solid var(--ink);background:var(--panel);cursor:pointer;font-weight:700;font-size:13px;line-height:1.2}
+.days button[aria-pressed="true"]{background:var(--ink);color:var(--ochre)}
+.daytitle{font-family:var(--f-disp);font-size:22px;color:var(--red);margin:14px 0 4px}
+.seg{display:flex;gap:0;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{flex:1;min-height:40px;border:0;background:var(--panel);cursor:pointer;font-weight:700;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.field{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--panel);padding:8px 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.notice{background:var(--ink);color:var(--cream);border-radius:4px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.notice .x{margin-inline-start:auto;background:none;border:0;color:var(--ochre);font-weight:700;cursor:pointer;min-height:32px}
+.ann{background:var(--ochre);color:var(--ink);border-radius:4px;padding:12px 14px;font-weight:600}
+.wx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wx div{background:var(--panel);border:2px solid var(--ink);border-radius:4px;padding:8px 4px;text-align:center;font-size:12px}
+.wx b{display:block;font-size:20px}
+.mapwrap{border:2px solid var(--ink);border-radius:4px;background:#EFE0C0;overflow:hidden}
+.mapwrap svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.pin text{font-family:var(--f-body);font-weight:700;font-size:11px;fill:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:2px solid var(--ink);background:var(--panel);cursor:pointer;font-weight:600;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--cream)}
+.food{display:flex;gap:10px;align-items:flex-start}
+.food .bd{flex:1;min-width:0}
+.food .nm{font-weight:700}
+.areah{font-family:var(--f-disp);font-size:19px;color:var(--red);margin:16px 0 2px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--red);flex-shrink:0}
+.check.done .t{text-decoration:line-through;color:var(--muted)}
+.check .t{font-weight:600}
+.urg{color:var(--red);font-weight:700;font-size:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc label{font-size:12px;font-weight:700;color:var(--muted)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--ink);z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs .in{max-width:560px;margin:0 auto;display:flex;justify-content:space-around;height:64px;align-items:center}
+.tabs a{color:var(--cream);text-decoration:none;font-size:14px;min-height:44px;display:flex;align-items:center;padding:0 6px}
+.tabs a[aria-current="page"]{color:var(--ochre);font-weight:700;box-shadow:inset 0 -2px 0 var(--ochre)}
+.scrim{position:fixed;inset:0;background:rgba(35,28,23,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--plaster);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-top:6px solid var(--red);border-radius:8px 8px 0 0;padding-block:16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-size:22px;color:var(--red)}
+.sheet .x{min-height:44px;min-width:44px;border:0;background:var(--ink);color:var(--cream);border-radius:4px;cursor:pointer;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.it{font-family:var(--f-disp);font-size:22px;line-height:1.35;direction:ltr;text-align:left;background:var(--panel);border:2px solid var(--ink);border-radius:4px;padding:14px}
+.savebar{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:25;background:var(--ochre);color:var(--ink)}
+.savebar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;padding-block:10px}
+.fab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:21;min-height:48px;padding:0 16px;border-radius:24px;border:2px solid var(--ink);background:var(--ochre);color:var(--ink);font-weight:700;cursor:pointer}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;margin:10px 0}
+.msg{padding:10px 12px;border-radius:4px;white-space:pre-wrap;font-size:14px}
+.msg.me{background:var(--ink);color:var(--cream);align-self:flex-start;max-width:85%}
+.msg.ai{background:var(--panel);border:2px solid var(--ink);max-width:95%;align-self:flex-end}
+.nowcard{border-width:3px}
+.count{font-family:var(--f-disp);font-size:28px;color:var(--red);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+<div id="app" dir="rtl" lang="he">
+<header class="top"><div class="in gut" id="top"></div></header>
+<svg class="meander" viewBox="0 0 390 14" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="key" width="26" height="14" patternUnits="userSpaceOnUse"><path d="M0 12 H20 V2 H8 V8 H14" fill="none" stroke="#231C17" stroke-width="2"/></pattern></defs><rect width="390" height="14" fill="#E2AF4A"/><rect width="390" height="14" fill="url(#key)"/></svg>
+<main class="gut" id="view"></main>
+</div>
+<nav class="tabs" aria-label="ניווט"><div class="in gut" id="tabs"></div></nav>
+<div id="savebar"></div>
+<div id="sheet"></div>
+<script type="application/json" id="state">{"announce":"","announceDate":"","done":{"flights":true,"hotel":true},"notes":{}}</script>
+<script id="app-script">
+(function(){
+"use strict";
+document.documentElement.lang = "he"; document.documentElement.dir = "rtl";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const STATE = JSON.parse($("state").textContent);
+STATE.done = STATE.done || {}; STATE.notes = STATE.notes || {};
+let DRAFT = JSON.parse(JSON.stringify(STATE));
+const RESET = ':root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+
+/* ============ PEOPLE ============ */
+const PEOPLE = {
+  yoni:{he:"יוני", wa:"972547559298", show:"+972 54-755-9298"},
+  dani:{he:"דני", wa:"972505335795", show:"+972 50-533-5795"}
+};
+const other = me => me === "yoni" ? "dani" : "yoni";
+
+/* ============ DOCUMENTS (Google Drive) ============ */
+const DRIVE = {
+  folder:"https://drive.google.com/drive/folders/1JWvCEmAfuD5i7-Famh5j3whbXiBSXLZa",
+  yoni:"https://drive.google.com/file/d/1VrBAa2iGViLl-nWvJpr1rHGQF5sklxe3/view",
+  dani:"https://drive.google.com/file/d/1w6C-z9-Lsx9v0YEJMGLZqK4fTJasen_f/view",
+  hotel:"https://drive.google.com/file/d/19bGzpaj4iC2GoaoQSIdg9JUYHeimjIr9/view"
+};
+const DOCS = {
+  flight:[["כרטיס של יוני", DRIVE.yoni],["כרטיס של דני", DRIVE.dani]],
+  hotel:[["אישור המלון", DRIVE.hotel]]
+};
+
+/* ============ DAYS (Rome is UTC+1 in February) ============ */
+const DAYS = [
+  {date:"2027-02-05", he:"שישי 5.2", short:"שישי", t:"נחיתה, מרכז העיר וטרסטוורה בערב"},
+  {date:"2027-02-06", he:"שבת 6.2", short:"שבת", t:"פאלאצו קולונה וערב בזומה"},
+  {date:"2027-02-07", he:"ראשון 7.2", short:"ראשון", t:"פורטה פורטזה, הגטו ומונטי בלילה"},
+  {date:"2027-02-08", he:"שני 8.2", short:"שני", t:"טסטצ׳ו, האוונטינו וטיסה הביתה"}
+];
+const DEP = Date.UTC(2027,1,5,8,45);   /* LY383, 10:45 Israel time */
+const END = Date.UTC(2027,1,9,0,30);   /* LY384 lands 02:30 Israel time */
+
+/* ============ PLACES ============ */
+const PL = {
+  hotel:{he:"המלון – Radisson Collection Roma Antica", q:"Radisson Collection Hotel Roma Antica, Via delle Botteghe Oscure 46, Roma", ll:[41.8951,12.4791], t:"Via delle Botteghe Oscure 46 · צ׳ק-אין מ-15:00, צ׳ק-אאוט עד 12:00 · ארוחת בוקר לא כלולה"},
+  fco:{he:"נמל התעופה פיומיצ׳ינו – טרמינל 3", q:"Rome Fiumicino Airport Terminal 3", ll:[41.8003,12.2389], off:1, t:"אל על פועלת מטרמינל 3"},
+  argentina:{he:"לארגו ארג׳נטינה", q:"Largo di Torre Argentina, Roma", ll:[41.8955,12.4767], t:"מקדשים מהתקופה הרפובליקנית ומושבת חתולים · 3 דק׳ מהמלון"},
+  pantheon:{he:"הפנתיאון", q:"Pantheon, Roma", ll:[41.8986,12.4769], t:"הכניסה בתשלום; הפיאצה שווה גם מבחוץ"},
+  salotto:{he:"Salotto 42", q:"Salotto 42, Piazza di Pietra 42, Roma", ll:[41.8999,12.4793], t:"בר קוקטיילים מול עמודי מקדש אדריאנוס"},
+  daenzo:{he:"Da Enzo al 29", q:"Da Enzo al 29, Via dei Vascellari 29, Roma", ll:[41.8879,12.4757], t:"טרטוריה רומאית · ערב 19:30–23:00 · בלי הזמנות, מגיעים לתור לפני הפתיחה · סגור בראשון"},
+  freni:{he:"Freni e Frizioni", q:"Freni e Frizioni, Via del Politeama 4, Roma", ll:[41.8916,12.4693], t:"בר אפריטיבו תוסס בטרסטוורה"},
+  rcaffe:{he:"Roscioli Caffè", q:"Roscioli Caffè Pasticceria, Piazza Benedetto Cairoli 16, Roma", ll:[41.8937,12.4746], t:"קפה ומאפים · 5 דק׳ מהמלון"},
+  colonna:{he:"פאלאצו קולונה", q:"Galleria Colonna, Via della Pilotta 17, Roma", ll:[41.8985,12.4845], w:"https://www.galleriacolonna.it", t:"ארמון פרטי · בשבת סיור עצמאי, כניסה אחרונה 13:15 · הכניסה מ-Via della Pilotta 17"},
+  giolitti:{he:"Giolitti", q:"Giolitti, Via degli Uffici del Vicario 40, Roma", ll:[41.9009,12.4782], t:"גלידרייה היסטורית ליד הפנתיאון"},
+  roscioli:{he:"Roscioli Salumeria", q:"Salumeria Roscioli, Via dei Giubbonari 21, Roma", ll:[41.8939,12.4737], w:"https://www.salumeriaroscioli.com", t:"קרבונרה, בוראטה ונקניקים · 12:30–15:00"},
+  zuma:{he:"זומה – פאלאצו פנדי", q:"Zuma Rome, Via della Fontanella di Borghese 48, Roma", ll:[41.9038,12.4778], w:"https://zumarestaurant.com/en/rome", t:"מסעדה בקומה 4, רופטופ בקומה 5 · הכניסה משמאל לחנות פנדי · ערב 19:00–23:30 · הרופטופ מ-18:00 בלי הזמנה"},
+  portaportese:{he:"שוק פורטה פורטזה", q:"Mercato di Porta Portese, Roma", ll:[41.8838,12.4740], t:"שוק הפשפשים, רק בראשון בבוקר · לשמור על הארנק"},
+  smt:{he:"סנטה מריה בטרסטוורה", q:"Basilica di Santa Maria in Trastevere, Roma", ll:[41.8894,12.4699], t:"פסיפסי זהב מהמאה ה-12 · כניסה חופשית"},
+  tiberina:{he:"האי טיבריה", q:"Isola Tiberina, Roma", ll:[41.8906,12.4775], t:"הגשר העתיק בין טרסטוורה לגטו"},
+  nonnabetta:{he:"Nonna Betta", q:"Nonna Betta, Via del Portico d'Ottavia 16, Roma", ll:[41.8922,12.4777], w:"https://www.nonnabetta.it", t:"מטבח יהודי-רומאי · טל׳ 06 6880 6263 · סגור בשלישי"},
+  boccione:{he:"Pasticceria Boccione", q:"Pasticceria Boccione, Via del Portico d'Ottavia 1, Roma", ll:[41.8925,12.4783], t:"מאפייה יהודית ותיקה · פיצה אברייקה ועוגת ריקוטה ודובדבנים · שעות משתנות, סגור בשבת"},
+  trescalini:{he:"Ai Tre Scalini", q:"Ai Tre Scalini, Via Panisperna 251, Roma", ll:[41.8960,12.4910], t:"בר יין ומטבח במונטי · קציצות ויין"},
+  kong:{he:"Drink Kong", q:"Drink Kong, Piazza di San Martino ai Monti 8, Roma", ll:[41.8954,12.4977], w:"https://www.drinkkong.com", t:"ברשימת 50 הברים הטובים בעולם · 18:30–02:00"},
+  testaccio:{he:"שוק טסטצ׳ו", q:"Mercato di Testaccio, Roma", ll:[41.8775,12.4745], t:"שוק אוכל שכונתי · שני–שבת בבוקר ובצהריים"},
+  flavio:{he:"Flavio al Velavevodetto", q:"Flavio al Velavevodetto, Via di Monte Testaccio 97, Roma", ll:[41.8757,12.4762], w:"https://www.ristorantevelavevodetto.it", t:"קאצ׳ו א פפה בתוך גבעת שברי האמפורות · טל׳ 06 574 4194"},
+  keyhole:{he:"חור המנעול באוונטינו", q:"Buco della Serratura, Piazza dei Cavalieri di Malta, Roma", ll:[41.8830,12.4782], t:"מציצים דרך חור המנעול ורואים את כיפת סנט פיטר"},
+  aranci:{he:"גן התפוזים", q:"Giardino degli Aranci, Roma", ll:[41.8853,12.4797], t:"תצפית על כל העיר · שקיעה בסביבות 17:30"}
+};
+
+/* ============ SCHEDULE ============
+   k: "" planned, "r" recommendation, "f" flight/transfer
+   b: booking id that this item needs   il: time shown in Israel time */
+const EV = [];
+const ev = (d,t,p,ti,no,o) => EV.push(Object.assign({d,t,p,ti,no,k:"",dur:60}, o||{}));
+ev(0,"09:45",null,"טיסה LY383 לרומא","נתב״ג טרמינל 3 · מושבים 23J ו-23K · מזוודה אחת לכל אחד",{k:"f",dur:225,il:"10:45",doc:"flight",b:"flights"});
+ev(0,"13:30","fco","נחיתה בפיומיצ׳ינו","בביקורת הגבולות יש רישום ביומטרי חדש (EES), לקחת בחשבון זמן",{dur:45});
+ev(0,"14:30","hotel","מונית למלון","רק מוניות לבנות רשמיות מהתחנה · יש תעריף קבוע לתוך חומות העיר, לוודא עם הנהג לפני שיוצאים · בערך 45 דק׳",{k:"f",dur:45});
+ev(0,"15:15","hotel","צ׳ק-אין במלון","ביטול חינם עד 3.2 בחצות",{dur:60,doc:"hotel",b:"hotel"});
+ev(0,"16:30","argentina","הליכה: לארגו ארג׳נטינה והפנתיאון","3 דק׳ מהמלון, ומשם עוד 5 דק׳ לפנתיאון",{dur:60});
+ev(0,"17:30","salotto","אפריטיבו ב-Salotto 42","",{dur:60});
+ev(0,"19:00","daenzo","ארוחת ערב ב-Da Enzo al 29","לא מקבלים הזמנות · נפתח ב-19:30, להגיע לתור מוקדם · מומלץ: קרבונרה, קאצ׳ו א פפה, טירמיסו",{dur:120});
+ev(0,"21:15","freni","דרינק בטרסטוורה","Freni e Frizioni, 5 דק׳ הליכה",{k:"r",dur:75});
+ev(1,"08:30","rcaffe","ארוחת בוקר ב-Roscioli Caffè","ארוחת הבוקר לא כלולה במלון",{k:"r",dur:45});
+ev(1,"09:30","colonna","פאלאצו קולונה","האולם הגדול, אוסף הציורים והגנים · כניסה אחרונה 13:15",{dur:150,b:"colonna"});
+ev(1,"12:15","giolitti","גלידה בג׳וליטי בדרך","",{k:"r",dur:20});
+ev(1,"13:15","roscioli","צהריים ב-Roscioli Salumeria","",{dur:90,b:"roscioli"});
+ev(1,"15:00","hotel","מנוחה במלון","",{dur:150});
+ev(1,"17:50","zuma","אפריטיבו ברופטופ של זומה","קומה 5 · נפתח ב-18:00 בלי הזמנה, כדאי להגיע כמה דקות לפני",{dur:110});
+ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4",{dur:150,b:"zuma"});
+ev(1,"22:30","zuma","נשארים ללאונג׳ עם DJ","בשבת הבר פתוח עד 2 בלילה",{k:"r",dur:60});
+ev(2,"09:00","portaportese","שוק הפשפשים פורטה פורטזה","20 דק׳ הליכה מהמלון או טראם 8",{dur:90});
+ev(2,"10:45","smt","שיטוט בטרסטוורה","סנטה מריה בטרסטוורה והסמטאות סביבה",{dur:75});
+ev(2,"12:30","tiberina","הליכה לגטו דרך האי טיבריה","",{dur:20});
+ev(2,"13:00","nonnabetta","צהריים ב-Nonna Betta","קרצ׳ופי אלה ג׳ודיה, פברואר הוא עונת הארטישוק",{dur:90,b:"nonnabetta"});
+ev(2,"14:35","boccione","מאפייה: Boccione","פיצה אברייקה לקינוח · לבדוק שהם פתוחים",{k:"r",dur:15});
+ev(2,"15:00","hotel","מנוחה במלון","היום הכניסה לאתרים הממלכתיים בחינם, ולכן הם עמוסים מאוד",{dur:240});
+ev(2,"19:30","trescalini","ארוחת ערב במונטי – Ai Tre Scalini","",{dur:105});
+ev(2,"21:30","kong","Drink Kong","",{dur:120,b:"kong"});
+ev(3,"08:30","rcaffe","ארוחת בוקר","Roscioli Caffè או בית קפה ליד המלון",{k:"r",dur:45});
+ev(3,"09:45","hotel","צ׳ק-אאוט ושמירת מזוודות","צ׳ק-אאוט עד 12:00 · המזוודות נשארות בקבלה",{dur:20});
+ev(3,"10:45","testaccio","שוק טסטצ׳ו","30 דק׳ הליכה או מונית קצרה",{dur:75});
+ev(3,"12:30","flavio","צהריים ב-Flavio al Velavevodetto","",{dur:120,b:"flavio"});
+ev(3,"15:00","keyhole","האוונטינו: חור המנעול","15 דק׳ הליכה מהמסעדה",{dur:30});
+ev(3,"15:45","aranci","גן התפוזים","תצפית על העיר",{dur:75});
+ev(3,"17:15","aranci","שקיעה מגן התפוזים","בסביבות 17:30",{k:"r",dur:20});
+ev(3,"18:10","hotel","איסוף המזוודות מהמלון","",{dur:20});
+ev(3,"18:30","fco","מונית לשדה","בשעות העומס 45–60 דק׳ · להגיע כ-3 שעות לפני הטיסה",{k:"f",dur:60});
+ev(3,"22:10","fco","טיסה LY384 הביתה","מושבים 22J ו-22K · נחיתה 02:30 שעון ישראל",{k:"f",dur:200,doc:"flight",b:"flights"});
+EV.forEach((e,i) => { e.i = i; const [h,m] = e.t.split(":").map(Number); const [y,mo,dd] = DAYS[e.d].date.split("-").map(Number); e.ts = Date.UTC(y,mo-1,dd,h-1,m); });
+
+/* ============ BOOKINGS ============ */
+const BOOK = [
+  {id:"zuma", he:"זומה – שולחן לשבת 6.2 בשעה 20:00", u:"https://zumarestaurant.com/book?loc=rome", urgent:1},
+  {id:"colonna", he:"פאלאצו קולונה – כרטיסים לשבת 6.2 בבוקר", u:"https://www.galleriacolonna.it"},
+  {id:"roscioli", he:"Roscioli Salumeria – צהריים בשבת 13:15", u:"https://www.salumeriaroscioli.com"},
+  {id:"nonnabetta", he:"Nonna Betta – צהריים בראשון 13:00", u:"https://www.nonnabetta.it"},
+  {id:"kong", he:"Drink Kong – ראשון 21:30", u:"https://www.drinkkong.com"},
+  {id:"flavio", he:"Flavio al Velavevodetto – צהריים בשני 12:30", u:"https://www.ristorantevelavevodetto.it"},
+  {id:"insurance", he:"ביטוח נסיעות לשניים"},
+  {id:"taxiapp", he:"להוריד אפליקציית מוניות (FreeNow או itTaxi)"}
+];
+const CONFIRMED = [
+  {id:"flights", he:"טיסות אל על LY383 / LY384", sub:"5.2 10:45 מנתב״ג · 8.2 22:10 מרומא", docs:"flight"},
+  {id:"hotel", he:"Radisson Collection Roma Antica · 3 לילות", sub:"ביטול חינם עד 3.2 בחצות", docs:"hotel"}
+];
+const isDone = id => !!DRAFT.done[id];
+
+/* ============ FOOD ============ */
+const AREAS = [
+  {k:"hotel", he:"ליד המלון", when:"מתאים לכל יום"},
+  {k:"ghetto", he:"הגטו", when:"ראשון בצהריים"},
+  {k:"trastevere", he:"טרסטוורה", when:"שישי בערב, ראשון בבוקר"},
+  {k:"monti", he:"מונטי", when:"ראשון בערב"},
+  {k:"testaccio", he:"טסטצ׳ו", when:"שני בצהריים"},
+  {k:"bars", he:"ברים ויין לערב", when:"כל ערב"}
+];
+const FOOD = [
+  ["Roscioli Salumeria","hotel","🍝 רומאי","קרבונרה ובוראטה · להזמין","roscioli"],
+  ["Antico Forno Roscioli","hotel","🍕 פיצה","פיצה ביאנקה ופיצה אדומה במשקל · Via dei Chiavari 34",[41.8941,12.4738]],
+  ["Roscioli Caffè","hotel","☕ קפה","קרואסון ומריטוצו לבוקר","rcaffe"],
+  ["Emma Pizzeria","hotel","🍕 פיצה","פיצה רומאית דקה · Via del Monte della Farina 28",[41.8946,12.4748]],
+  ["Armando al Pantheon","hotel","🍝 רומאי","קלאסיקה משפחתית · להזמין · סגור בראשון",[41.8987,12.4762]],
+  ["Giolitti","hotel","🍦 ג׳לטו","הגלידרייה הוותיקה ליד הפנתיאון","giolitti"],
+  ["Gelateria del Teatro","hotel","🍦 ג׳לטו","טעמים עונתיים · Via dei Coronari 65",[41.9006,12.4705]],
+  ["Nonna Betta","ghetto","🥬 יהודי-רומאי","קרצ׳ופי אלה ג׳ודיה · סגור בשלישי","nonnabetta"],
+  ["Ba'Ghetto","ghetto","🥬 יהודי-רומאי","כשר · Via del Portico d'Ottavia 57",[41.8923,12.4785]],
+  ["Piperno","ghetto","🥬 יהודי-רומאי","פועלת מ-1860, מלצרים בעניבת פרפר · Via Monte de' Cenci 9",[41.8933,12.4760]],
+  ["Sora Margherita","ghetto","🍝 רומאי","טרטוריה קטנה וזולה · Piazza delle Cinque Scole 30",[41.8925,12.4762]],
+  ["Pasticceria Boccione","ghetto","🥐 מאפייה","פיצה אברייקה · סגור בשבת","boccione"],
+  ["Da Enzo al 29","trastevere","🍝 רומאי","בלי הזמנות · סגור בראשון","daenzo"],
+  ["Tonnarello","trastevere","🍝 רומאי","פתוח כל יום · תורים בערב · Via della Paglia 1",[41.8894,12.4694]],
+  ["Trapizzino","trastevere","🥪 אוכל רחוב","כיס פיצה ממולא · Piazza Trilussa 46",[41.8915,12.4700]],
+  ["Freni e Frizioni","trastevere","🍸 בר","אפריטיבו עם מזנון","freni"],
+  ["Ai Tre Scalini","monti","🍷 בר יין","קציצות ויין","trescalini"],
+  ["Cavour 313","monti","🍷 בר יין","רשימת יין ארוכה ומנות פשוטות · Via Cavour 313",[41.8930,12.4895]],
+  ["Drink Kong","monti","🍸 קוקטיילים","להזמין מראש","kong"],
+  ["Flavio al Velavevodetto","testaccio","🍝 רומאי","להזמין","flavio"],
+  ["Mercato di Testaccio","testaccio","🥪 שוק אוכל","דוכנים לצהריים, שני–שבת","testaccio"],
+  ["Trapizzino – הסניף הראשון","testaccio","🥪 אוכל רחוב","Via Giovanni Branca 88",[41.8796,12.4733]],
+  ["Da Remo","testaccio","🍕 פיצה","פיצה רומאית דקה · ערב בלבד, סגור בראשון",[41.8792,12.4748]],
+  ["רופטופ זומה","bars","🍸 קוקטיילים","נוף לגגות · מ-18:00 בלי הזמנה","zuma"],
+  ["Salotto 42","bars","🍸 קוקטיילים","מול מקדש אדריאנוס","salotto"],
+  ["The Jerry Thomas Project","bars","🍸 ספיקאיזי","צריך להזמין · Vicolo Cellini 30",[41.8985,12.4688]],
+  ["Il Goccetto","bars","🍷 בר יין","בר יין שכונתי ותיק · Via dei Banchi Vecchi 14",[41.8982,12.4689]]
+].map(([n,a,tag,no,p]) => typeof p === "string" ? {n,a,tag,no,ll:PL[p].ll,q:PL[p].q,w:PL[p].w} : {n,a,tag,no,ll:p,q:n+", Roma"});
+
+/* ============ CHANGES (banner hides after 48 h) ============ */
+const CHANGES = [
+  {at:"2027-01-01T00:00:00Z", he:""}
+].filter(c => c.he);
+
+const PACK = ["דרכונים (בתוקף 6 חודשים לפחות)","כרטיסי אשראי ומעט מזומן באירו","ביטוח נסיעות","מתאם לשקע איטלקי","מטען וסוללה ניידת","מטרייה מתקפלת","נעלי הליכה נוחות","מעיל ושכבות","בגדים אלגנטיים לערב בזומה","כיסוי כתפיים לכנסיות","אפליקציית מוניות","תרופות קבועות"];
+
+/* ============ HELPERS ============ */
+const dist = (a,b) => { const R=6371, r=x=>x*Math.PI/180, dLa=r(b[0]-a[0]), dLo=r(b[1]-a[1]); const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const walkMin = (a,b) => Math.max(1, Math.round(dist(a,b)*1.3/4.6*60));
+const mapsDir = (p, mode) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.q)}&travelmode=${mode||"walking"}`;
+const mapsPlace = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q)}`;
+const mapsNear = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const romeParts = ts => { const d = new Date(ts + 3600000); return {y:d.getUTCFullYear(), m:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes()}; };
+const hm = ts => { const p = romeParts(ts); return String(p.h).padStart(2,"0")+":"+String(p.mi).padStart(2,"0"); };
+const fmtDur = min => min < 60 ? `${min} דק׳` : (min < 1440 ? `${Math.floor(min/60)} שע׳${min%60?` ו-${min%60} דק׳`:""}` : `${Math.floor(min/1440)} ימים`);
+const daysLeft = () => Math.max(0, Math.ceil((DEP - Date.now()) / 86400000));
+const phase = () => { const n = Date.now(); return n < DEP ? "before" : (n < END ? "during" : "after"); };
+const docLinks = key => (DOCS[key]||[]).map(([l,u]) => `<a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">🎟️ ${esc(l)} ↗</a>`).join("");
+const meStore = () => store.get("gr_me", null);
+
+/* ============ ROUTING ============ */
+const TABS = [["now","עכשיו"],["schedule","לו״ז"],["map","מפה"],["food","אוכל"],["more","הזמנות ועוד"]];
+const route = () => { const h = location.hash.slice(1); return TABS.some(t => t[0] === h) ? h : "now"; };
+let DAY = (() => { const p = romeParts(Date.now()); const i = DAYS.findIndex(d => d.date === `${p.y}-${String(p.m).padStart(2,"0")}-${String(p.d).padStart(2,"0")}`); return i < 0 ? 0 : i; })();
+let SCHMODE = store.get("gr_schmode","list"), ATTR = "", QUERY = "", MAPDAY = "all", MAPFOOD = false, AREA = "all";
+
+function renderTop(){
+  const r = route(), ph = phase();
+  let hero = "";
+  if(r === "now"){
+    if(ph === "before"){
+      const dl = daysLeft();
+      hero = `<div class="hero"><span class="big">${dl}</span><div><h1>${dl === 1 ? "יום לרומא" : "ימים לרומא"}</h1><div class="sub">LY383 · שישי 5.2 · 10:45 מנתב״ג · נחיתה 13:30</div></div></div>
+      <div class="hero-acts"><button class="btn gold" id="icsBtn" type="button">📅 הוספה ליומן</button><a class="btn line" href="${DRIVE.folder}" target="_blank" rel="noopener">🎟️ מסמכי נסיעה</a></div>`;
+    } else if(ph === "during"){
+      const p = romeParts(Date.now());
+      hero = `<div class="hero"><span class="big">${hm(Date.now())}</span><div><h1>ברומא עכשיו</h1><div class="sub">${esc(DAYS[DAY] ? DAYS[DAY].he : "")} · שעון רומא (שעה פחות מישראל)</div></div></div>`;
+    } else {
+      hero = `<div class="hero"><div><h1>ברוכים השבים</h1><div class="sub">רומא, 5–8 בפברואר 2027</div></div></div>`;
+    }
+  }
+  $("top").innerHTML = `<div class="bar"><div class="brand">רומא · יוני ודני</div><button class="sos" id="sosBtn" type="button" aria-label="מצוקה – שליחת מיקום">🆘 SOS</button></div>${hero}`;
+  $("sosBtn").onclick = openSOS;
+  const ib = $("icsBtn"); if(ib) ib.onclick = downloadICS;
+}
+function renderTabs(){
+  const r = route();
+  $("tabs").innerHTML = TABS.map(([k,l]) => `<a href="#${k}"${k===r?' aria-current="page"':""}>${l}</a>`).join("");
+}
+function renderAll(){ renderTop(); renderTabs(); renderView(); renderSaveBar(); renderFab(); }
+function renderView(){
+  const r = route(), v = $("view");
+  v.innerHTML = ({now:viewNow, schedule:viewSchedule, map:viewMap, food:viewFood, more:viewMore}[r])();
+  wire(v);
+}
+
+/* ============ WEATHER (Open-Meteo, free; only ~16 days ahead) ============ */
+let WX = store.get("gr_wx", null);
+const WXC = c => c===0?["☀️","בהיר"]:c<=3?["⛅","מעונן חלקית"]:c<=48?["🌫️","ערפל"]:c<=57?["🌦️","טפטוף"]:c<=67?["🌧️","גשם"]:c<=77?["🌨️","שלג"]:c<=82?["🌧️","ממטרים"]:["⛈️","סופה"];
+async function loadWeather(){
+  if(DEP - Date.now() > 15*86400000 || Date.now() > END) return;
+  if(WX && Date.now() - WX.at < 3*3600000) return;
+  try{
+    const u = "https://api.open-meteo.com/v1/forecast?latitude=41.895&longitude=12.479&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&start_date=2027-02-05&end_date=2027-02-08";
+    const r = await fetch(u); if(!r.ok) return;
+    const j = await r.json(); if(!j.daily) return;
+    WX = {at:Date.now(), d:j.daily}; store.set("gr_wx", WX);
+    if(route() === "now") renderView();
+  }catch(e){}
+}
+function wxBlock(){
+  if(!WX || !WX.d) return `<div class="small muted">פברואר ברומא: לרוב 5°–14°, ימים גשומים לא נדירים · מעיל קל ומטרייה. התחזית המדויקת תופיע כאן כשבועיים לפני הטיסה.</div>`;
+  const d = WX.d;
+  const cells = d.time.map((t,i) => { const [ic,tx] = WXC(d.weather_code[i]); return `<div>${esc(DAYS[i]?DAYS[i].short:t)}<b>${ic}</b>${Math.round(d.temperature_2m_min[i])}°–${Math.round(d.temperature_2m_max[i])}°<br>${esc(tx)}</div>`; }).join("");
+  const rain = d.precipitation_probability_max.some(p => p >= 40), cold = d.temperature_2m_min.some(t => t <= 5);
+  const tip = [rain && "מטרייה", cold && "שכבות חמות בערב", "נעליים נוחות"].filter(Boolean).join(" · ");
+  return `<div class="wx">${cells}</div><div class="small muted" style="margin-top:6px">מה להביא: ${tip}</div>`;
+}
+
+/* ============ NOW ============ */
+function nearRow(){
+  const h = PL.hotel;
+  return `<div class="near">
+    <a href="${mapsDir(h)}" target="_blank" rel="noopener"><span>🏨</span>למלון</a>
+    <a href="${mapsNear("public toilet")}" target="_blank" rel="noopener"><span>🚻</span>שירותים</a>
+    <a href="${mapsNear("farmacia")}" target="_blank" rel="noopener"><span>💊</span>בית מרקחת</a>
+    <a href="${mapsNear("ATM bancomat")}" target="_blank" rel="noopener"><span>🏧</span>כספומט</a>
+    <a href="${mapsNear("gelateria")}" target="_blank" rel="noopener"><span>🍦</span>קפה / ג׳לטו</a>
+  </div>`;
+}
+function evCard(e, opts){
+  const p = e.p ? PL[e.p] : null, rec = e.k === "r";
+  const time = e.il ? `${e.il}<small>שעון ישראל</small>` : `${e.t}<small>${opts && opts.day ? esc(DAYS[e.d].short) : ""}</small>`;
+  const book = e.b ? (isDone(e.b) ? `<span class="tag done">✓ הוזמן${DRAFT.notes[e.b] ? " · " + esc(DRAFT.notes[e.b]) : ""}</span>` : `<span class="tag need">עוד לא הוזמן</span>`) : "";
+  const fl = e.k === "f" ? `<span class="tag fl">✈︎ תחבורה</span>` : "";
+  const acts = [p && !p.off ? `<a class="btn red sm" href="${mapsDir(p)}" target="_blank" rel="noopener">🧭 הגעה</a>` : "", e.doc ? docLinks(e.doc) : ""].join("");
+  return `<article class="${rec ? "rec" : "panel"} ev${rec ? " rec" : ""}" data-ev="${e.i}" tabindex="0" role="button" aria-label="${esc(e.ti)}">
+    <div class="tm">${time}</div>
+    <div class="bd">${rec ? `<div class="lab">💡 המלצה</div>` : ""}<div class="ti">${esc(e.ti)}</div>
+      ${e.no ? `<div class="no">${esc(e.no)}</div>` : ""}${p ? `<div class="no">📍 ${esc(p.he)}</div>` : ""}
+      ${book || fl ? `<div class="acts">${book}${fl}</div>` : ""}
+      ${acts ? `<div class="acts">${acts}</div>` : ""}
+    </div></article>`;
+}
+function gapLine(a, b){
+  if(!a.p || !b.p || a.p === b.p) return "";
+  const A = PL[a.p], B = PL[b.p];
+  if(A.off || B.off) return "";
+  const w = walkMin(A.ll, B.ll), slack = Math.round((b.ts - (a.ts + a.dur*60000)) / 60000);
+  const bad = slack < w && a.k !== "r" && b.k !== "r";
+  return `<div class="gap${bad ? " bad" : ""}">🚶 כ-${w} דק׳ הליכה${w > 30 ? " (או מונית)" : ""}${bad ? ` · ⚠️ צפוף, יש רק ${Math.max(0,slack)} דק׳` : ""}</div>`;
+}
+function changesBanner(){
+  const seen = store.get("gr_seen_ch", ""), now = Date.now();
+  const fresh = CHANGES.filter(c => now - Date.parse(c.at) < 48*3600000 && c.at > seen);
+  if(!fresh.length) return "";
+  return `<div class="notice"><div>🔔 <b>מה השתנה</b><br>${fresh.map(c => esc(c.he)).join("<br>")}</div><button class="x" id="chOk" type="button">הבנתי</button></div>`;
+}
+function openBookings(){ return BOOK.filter(b => !isDone(b.id)); }
+function viewNow(){
+  const ph = phase(), parts = [];
+  const ch = changesBanner(); if(ch) parts.push(`<div class="sec">${ch}</div>`);
+  if(STATE.announce) parts.push(`<div class="sec ann">📣 ${esc(STATE.announce)}</div>`);
+  if(ph === "during"){
+    const n = Date.now();
+    const cur = [...EV].reverse().find(e => e.k !== "r" && e.ts <= n && e.ts + e.dur*60000 > n);
+    const nxt = EV.find(e => e.ts > n && e.k !== "r");
+    if(cur) parts.push(`<section class="sec"><h2>עכשיו</h2>${evCard(cur)}</section>`);
+    if(nxt){
+      const mins = Math.round((nxt.ts - n)/60000);
+      let walk = "";
+      const from = cur && cur.p ? PL[cur.p] : null, to = nxt.p ? PL[nxt.p] : null;
+      if(from && to && !from.off && !to.off && from !== to){ const w = walkMin(from.ll,to.ll); walk = ` · ${w} דק׳ הליכה${mins - w < 10 ? " · כדאי לצאת עכשיו" : ""}`; }
+      parts.push(`<section class="sec"><h2>הבא בתור</h2><div class="small" style="margin-bottom:6px"><span class="count">בעוד ${fmtDur(mins)}</span>${walk}</div>${evCard(nxt)}</section>`);
+      const after = EV.filter(e => e.ts > nxt.ts && e.d === nxt.d).slice(0,3);
+      if(after.length) parts.push(`<section class="sec"><h2>אחר כך היום</h2><div class="list">${after.map(e => evCard(e)).join("")}</div></section>`);
+    } else parts.push(`<section class="sec"><div class="panel">זהו, הטיול נגמר. נסיעה טובה הביתה.</div></section>`);
+  } else if(ph === "before"){
+    const nb = EV.find(e => e.b === "zuma");
+    const open = openBookings();
+    if(open.length) parts.push(`<section class="sec"><h2>עוד להזמין (${open.length})</h2><div class="panel list">${open.slice(0,4).map(b => `<div class="row" style="justify-content:space-between"><span>${b.urgent ? '<span class="urg">דחוף · </span>' : ""}${esc(b.he)}</span>${b.u ? `<a class="btn ghost sm" href="${b.u}" target="_blank" rel="noopener">להזמנה ↗</a>` : ""}</div>`).join("")}<a href="#more" class="small">לכל ההזמנות ←</a></div></section>`);
+    parts.push(`<section class="sec"><h2>מזג אוויר</h2>${wxBlock()}</section>`);
+    parts.push(`<section class="sec"><h2>הבא בתור</h2>${evCard(nb)}</section>`);
+    const rec = EV.find(e => e.ti.includes("רופטופ"));
+    parts.push(`<section class="sec">${evCard(rec)}</section>`);
+  } else {
+    parts.push(`<section class="sec"><div class="panel">מקווים שנהניתם. המסלול המלא נשאר בלשונית לו״ז.</div></section>`);
+  }
+  if(ph !== "after") parts.splice(ph === "before" ? 1 : 0, 0, `<section class="sec"><h2>הכי קרוב אליי</h2>${nearRow()}</section>`);
+  if(ph === "during") parts.push(`<section class="sec"><h2>מזג אוויר</h2>${wxBlock()}</section>`);
+  return parts.join("");
+}
+
+/* ============ SCHEDULE ============ */
+function dayButtons(sel, attr){ return `<div class="days" role="group" aria-label="בחירת יום">${DAYS.map((d,i) => `<button type="button" ${attr}="${i}" aria-pressed="${i===sel}">${esc(d.short)}<br><span class="small">${esc(d.he.split(" ")[1])}</span></button>`).join("")}</div>`; }
+function dayList(i){
+  const list = EV.filter(e => e.d === i);
+  let html = "";
+  list.forEach((e,j) => { if(j){ const prev = [...list.slice(0,j)].reverse().find(x => x.k !== "r") || list[j-1]; html += gapLine(prev, e); } html += evCard(e); });
+  return `<div class="daytitle">${esc(DAYS[i].he)}</div><div class="small muted" style="margin-bottom:10px">${esc(DAYS[i].t)}</div><div class="list">${html}</div>`;
+}
+function searchResults(q){
+  q = q.trim().toLowerCase();
+  const hits = EV.filter(e => [e.ti, e.no, e.p ? PL[e.p].he : ""].join(" ").toLowerCase().includes(q));
+  return hits.length ? `<div class="list">${hits.map(e => evCard(e,{day:1})).join("")}</div>` : `<div class="panel">לא נמצא בלו״ז. נסו מילה אחרת.</div>`;
+}
+function viewSchedule(){
+  const mode = `<div class="seg" role="group" aria-label="תצוגה"><button type="button" data-mode="list" aria-pressed="${SCHMODE==="list"}">לפי ימים</button><button type="button" data-mode="attr" aria-pressed="${SCHMODE==="attr"}">לפי מקום</button></div>`;
+  const search = `<label class="small muted" for="schQ">חיפוש בלו״ז</label><input class="field" id="schQ" type="search" placeholder="למשל: זומה, גטו, טיסה" value="${esc(QUERY)}">`;
+  let body;
+  if(QUERY.trim()) body = searchResults(QUERY);
+  else if(SCHMODE === "attr"){
+    const keys = Object.keys(PL).filter(k => EV.some(e => e.p === k));
+    const sel = ATTR && PL[ATTR] ? ATTR : keys[0];
+    body = `<label class="small muted" for="attrSel">מקום</label><select class="field" id="attrSel">${keys.map(k => `<option value="${k}"${k===sel?" selected":""}>${esc(PL[k].he)}</option>`).join("")}</select>
+      <div class="panel" style="margin-top:10px"><div class="small">${esc(PL[sel].t||"")}</div><div class="acts" style="margin-top:8px"><a class="btn red sm" href="${mapsDir(PL[sel])}" target="_blank" rel="noopener">🧭 הגעה</a>${PL[sel].w ? `<a class="btn ghost sm" href="${PL[sel].w}" target="_blank" rel="noopener">אתר ↗</a>` : ""}</div></div>
+      <div class="list" style="margin-top:10px">${EV.filter(e => e.p === sel).map(e => evCard(e,{day:1})).join("")}</div>`;
+  } else body = dayButtons(DAY,"data-day") + dayList(DAY);
+  return `<section class="sec"><div class="list">${mode}${search}</div></section><section class="sec" id="schBody">${body}</section>`;
+}
+
+/* ============ MAP (schematic, drawn here; real maps open in Google) ============ */
+const BB = {la0:41.8725, la1:41.9065, lo0:12.4625, lo1:12.5015};
+const MW = 360, MH = Math.round(360 * ((BB.la1-BB.la0)*111) / ((BB.lo1-BB.lo0)*82.7));
+const px = ll => [ (BB.lo1 - ll[1])/(BB.lo1-BB.lo0)*0 + (ll[1]-BB.lo0)/(BB.lo1-BB.lo0)*MW, (BB.la1-ll[0])/(BB.la1-BB.la0)*MH ];
+const TIBER = [[41.9075,12.4700],[41.9040,12.4688],[41.9028,12.4662],[41.9005,12.4648],[41.8985,12.4660],[41.8960,12.4680],[41.8932,12.4712],[41.8912,12.4752],[41.8900,12.4780],[41.8870,12.4790],[41.8840,12.4770],[41.8805,12.4740],[41.8775,12.4712],[41.8720,12.4688]];
+const DCOL = ["var(--d0)","var(--d1)","var(--d2)","var(--d3)"];
+function viewMap(){
+  const keys = Object.keys(PL).filter(k => !PL[k].off && k !== "hotel" && EV.some(e => e.p === k && (MAPDAY === "all" || e.d === +MAPDAY)));
+  const river = TIBER.map(px).map(([x,y],i) => (i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)).join(" ");
+  let n = 0;
+  const pins = keys.map(k => { const e = EV.find(x => x.p === k && (MAPDAY === "all" || x.d === +MAPDAY)); const [x,y] = px(PL[k].ll); n++;
+    return `<g class="pin" data-place="${k}" tabindex="0" role="button" aria-label="${esc(PL[k].he)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${DCOL[e.d]}" stroke="#fff" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle">${n}</text></g>`; });
+  const foods = MAPFOOD ? FOOD.map((f,i) => { const [x,y] = px(f.ll); return `<g class="pin" data-food="${i}" tabindex="0" role="button" aria-label="${esc(f.n)}"><rect x="${(x-6).toFixed(1)}" y="${(y-6).toFixed(1)}" width="12" height="12" fill="#E2AF4A" stroke="#231C17" stroke-width="1.5" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/></g>`; }).join("") : "";
+  const [hx,hy] = px(PL.hotel.ll);
+  const list = keys.map((k,i) => `<button type="button" class="chip" data-place="${k}" style="text-align:right">${i+1}. ${esc(PL[k].he)}</button>`).join("");
+  return `<section class="sec"><div class="chips" role="group" aria-label="סינון לפי יום"><button type="button" class="chip" data-mapday="all" aria-pressed="${MAPDAY==="all"}">כל הימים</button>${DAYS.map((d,i) => `<button type="button" class="chip" data-mapday="${i}" aria-pressed="${MAPDAY===String(i)}">${esc(d.short)}</button>`).join("")}<button type="button" class="chip" id="mapFood" aria-pressed="${MAPFOOD}">◆ מסעדות</button></div></section>
+  <section class="sec"><div class="mapwrap"><svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="מפה סכמטית של מרכז רומא">
+    <rect width="${MW}" height="${MH}" fill="#EFE0C0"/>
+    <path d="${river}" fill="none" stroke="#9DB7C4" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${px([41.9045,12.4655])[0]}" y="${px([41.9045,12.4655])[1]}" font-size="11" fill="#4A6A7A" font-style="italic">Tevere</text>
+    ${foods}${pins.join("")}
+    <g class="pin" data-place="hotel" tabindex="0" role="button" aria-label="המלון"><rect x="${(hx-12).toFixed(1)}" y="${(hy-12).toFixed(1)}" width="24" height="24" rx="3" fill="#231C17" stroke="#E2AF4A" stroke-width="2"/><text x="${hx.toFixed(1)}" y="${(hy+4).toFixed(1)}" text-anchor="middle" style="fill:#E2AF4A">H</text></g>
+  </svg></div>
+  <div class="legend">${DAYS.map((d,i) => `<span><i style="background:${DCOL[i]}"></i>${esc(d.short)}</span>`).join("")}<span><i style="background:#231C17;border-radius:2px"></i>מלון</span>${MAPFOOD ? `<span><i style="background:#E2AF4A;border-radius:0"></i>אוכל</span>` : ""}</div>
+  <div class="small muted" style="margin-top:4px">מפה סכמטית. לחיצה על נקודה פותחת פרטים והגעה בגוגל מפות.</div></section>
+  <section class="sec"><div class="chips">${list}</div></section>`;
+}
+
+/* ============ FOOD ============ */
+function viewFood(){
+  const chips = `<div class="chips" role="group" aria-label="אזור"><button type="button" class="chip" data-area="all" aria-pressed="${AREA==="all"}">הכול</button>${AREAS.map(a => `<button type="button" class="chip" data-area="${a.k}" aria-pressed="${AREA===a.k}">${esc(a.he)}</button>`).join("")}</div>`;
+  const groups = AREAS.filter(a => AREA === "all" || AREA === a.k).map(a => {
+    const items = FOOD.map((f,i) => ({f,i})).filter(x => x.f.a === a.k);
+    return `<h2 class="areah">${esc(a.he)}</h2><div class="small muted" style="margin-bottom:8px">${esc(a.when)}</div><div class="list">${items.map(({f,i}) => `<div class="panel food"><div class="bd"><div class="nm">${esc(f.n)}</div><div class="small muted">${esc(f.no)}</div><div class="acts" style="margin-top:8px"><span class="tag fl">${esc(f.tag)}</span></div></div><div class="acts" style="flex-direction:column"><a class="btn red sm" href="${mapsDir(f)}" target="_blank" rel="noopener">🧭 הגעה</a>${f.w ? `<a class="btn ghost sm" href="${f.w}" target="_blank" rel="noopener">אתר ↗</a>` : `<a class="btn ghost sm" href="${mapsPlace(f)}" target="_blank" rel="noopener">מפה ↗</a>`}</div></div>`).join("")}</div>`;
+  }).join("");
+  return `<section class="sec">${chips}</section><section class="sec">${groups}</section>`;
+}
+
+/* ============ MORE ============ */
+let CAN_EDIT = false;
+function viewMore(){
+  const me = meStore();
+  const book = BOOK.map(b => `<div class="check${isDone(b.id)?" done":""}"><input type="checkbox" id="bk-${b.id}" data-book="${b.id}" ${isDone(b.id)?"checked":""} ${CAN_EDIT?"":"disabled"}><div style="flex:1;min-width:0"><label class="t" for="bk-${b.id}">${b.urgent && !isDone(b.id) ? '<span class="urg">דחוף · </span>' : ""}${esc(b.he)}</label>
+    ${CAN_EDIT ? `<input class="field" style="margin-top:6px;min-height:38px" id="nt-${b.id}" data-note="${b.id}" placeholder="פרטים: שעה, מספר הזמנה" value="${esc(DRAFT.notes[b.id]||"")}">` : (DRAFT.notes[b.id] ? `<div class="small muted">${esc(DRAFT.notes[b.id])}</div>` : "")}
+    ${b.u ? `<a class="small" href="${b.u}" target="_blank" rel="noopener">להזמנה ↗</a>` : ""}</div></div>`).join("");
+  const conf = CONFIRMED.map(c => `<div class="check done" style="text-decoration:none"><span aria-hidden="true">✓</span><div style="flex:1"><div style="font-weight:700">${esc(c.he)}</div><div class="small muted">${esc(c.sub)}</div><div class="acts" style="margin-top:6px">${docLinks(c.docs)}</div></div></div>`).join("");
+  const packS = store.get("gr_pack", {});
+  const pack = PACK.map((p,i) => `<div class="check${packS[i]?" done":""}"><input type="checkbox" id="pk-${i}" data-pack="${i}" ${packS[i]?"checked":""}><label class="t" for="pk-${i}">${esc(p)}</label></div>`).join("");
+  const rate = store.get("gr_rate", 3.9);
+  return `
+  <section class="sec"><h2>הזמנות</h2><div class="panel">${conf}</div></section>
+  <section class="sec"><h2>עוד להזמין</h2><div class="panel">${book}</div>${CAN_EDIT ? "" : `<div class="small muted" style="margin-top:6px">סימון ושמירה זמינים בגרסת העריכה ב-Claude.</div>`}</section>
+  ${CAN_EDIT ? `<section class="sec"><h2>הודעה בראש המסך</h2><label class="small muted" for="annIn">תופיע במסך "עכשיו"</label><textarea class="field" id="annIn" rows="2">${esc(DRAFT.announce||"")}</textarea></section>` : ""}
+  <section class="sec"><h2>🆘 חירום</h2><div class="panel"><dl class="kv">
+    <dt>חירום באיטליה</dt><dd>112</dd>
+    <dt>שגרירות ישראל</dt><dd>+39 06 3619 8586</dd>
+    <dt>שגרירות – חירום וסופ״ש</dt><dd>+39 06 3619 8505</dd>
+    <dt>קונסולריה – חירום בלבד</dt><dd>+39 340 058 0062</dd>
+    <dt>חדר מצב בישראל</dt><dd>+972 2 530 3155</dd>
+    <dt>יוני</dt><dd>${PEOPLE.yoni.show}</dd>
+    <dt>דני</dt><dd>${PEOPLE.dani.show}</dd>
+  </dl><div class="small muted" style="margin-top:8px">השגרירות: Via Michele Mercati 14</div></div></section>
+  <section class="sec"><h2>🚕 כתובת המלון לנהג</h2><div class="it">Radisson Collection Hotel, Roma Antica<br>Via delle Botteghe Oscure, 46<br>00186 Roma<br><span style="font-family:var(--f-body);font-size:16px">Per favore, mi porti a questo indirizzo.</span></div>
+    <div class="acts" style="margin-top:8px"><button class="btn ghost sm" type="button" id="cpAddr">העתקה</button><a class="btn red sm" href="${mapsDir(PL.hotel,"driving")}" target="_blank" rel="noopener">🧭 ניווט למלון</a></div></section>
+  <section class="sec"><h2>מחשבון ₪ ↔ €</h2><div class="panel calc">
+    <div><label for="eur">אירו</label><input class="field" id="eur" type="number" inputmode="decimal" placeholder="€"></div>
+    <div><label for="ils">שקל</label><input class="field" id="ils" type="number" inputmode="decimal" placeholder="₪"></div>
+    <div style="grid-column:1/-1"><label for="rate">שער: כמה ₪ לאירו אחד (לעדכן לפני הטיסה)</label><input class="field" id="rate" type="number" step="0.01" value="${rate}"></div>
+  </div></section>
+  <section class="sec"><h2>📅 יומן</h2><div class="panel"><div class="small">כל המסלול כקובץ יומן, עם תזכורת חצי שעה לפני כל פעילות.</div><button class="btn red" style="margin-top:10px" type="button" id="icsBtn2">הורדת קובץ יומן</button></div></section>
+  <section class="sec"><h2>מי אני בטלפון הזה</h2><div class="panel"><div class="small muted">משמש לכפתור ה-SOS: המיקום נשלח לשני.</div><div class="seg" style="margin-top:8px"><button type="button" data-me="yoni" aria-pressed="${me==="yoni"}">אני יוני</button><button type="button" data-me="dani" aria-pressed="${me==="dani"}">אני דני</button></div></div></section>
+  <section class="sec"><h2>רשימת ציוד</h2><div class="panel">${pack}</div></section>
+  <section class="sec"><a class="btn ghost" href="${DRIVE.folder}" target="_blank" rel="noopener">📁 תיקיית הטיול בדרייב ↗</a></section>`;
+}
+
+/* ============ SHEETS ============ */
+function sheet(html, label){
+  $("sheet").innerHTML = `<div class="scrim" id="scrim"><div class="sheet gut" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div></div>`;
+  $("scrim").onclick = e => { if(e.target.id === "scrim") closeSheet(); };
+  document.querySelectorAll("#sheet [data-close]").forEach(b => b.onclick = closeSheet);
+  const f = document.querySelector("#sheet .x"); if(f) f.focus();
+}
+function closeSheet(){ if(CHATCTL) CHATCTL.abort(); $("sheet").innerHTML = ""; }
+document.addEventListener("keydown", e => { if(e.key === "Escape" && $("scrim")) closeSheet(); });
+function sheetHead(t){ return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>${esc(t)}</h2><button class="x" data-close type="button" aria-label="סגירה">✕</button></div>`; }
+function placeBody(p){
+  return `${p.t ? `<p class="small">${esc(p.t)}</p>` : ""}<div class="acts"><a class="btn red" href="${mapsDir(p)}" target="_blank" rel="noopener">🧭 הגעה ברגל</a><a class="btn ghost" href="${mapsDir(p,"transit")}" target="_blank" rel="noopener">🚌 תחבורה ציבורית</a><a class="btn ghost" href="${mapsPlace(p)}" target="_blank" rel="noopener">מפה ↗</a>${p.w ? `<a class="btn ghost" href="${p.w}" target="_blank" rel="noopener">אתר ↗</a>` : ""}</div>
+    ${!p.off && p !== PL.hotel ? `<p class="small muted">מהמלון: כ-${walkMin(PL.hotel.ll,p.ll)} דק׳ הליכה</p>` : ""}`;
+}
+function openEvent(i){
+  const e = EV[i], p = e.p ? PL[e.p] : null;
+  const prev = EV.slice(0,i).reverse().find(x => x.d === e.d && x.p && x.k !== "r");
+  const fromPrev = prev && p && prev.p !== e.p && !PL[prev.p].off && !p.off ? `<p class="small">🚶 מ${esc(PL[prev.p].he)}: כ-${walkMin(PL[prev.p].ll,p.ll)} דק׳ הליכה</p>` : "";
+  sheet(`${sheetHead(e.ti)}<p><b>${esc(DAYS[e.d].he)} · ${e.il ? e.il + " שעון ישראל" : e.t}</b>${e.k === "r" ? " · 💡 המלצה" : ""}</p>${e.no ? `<p>${esc(e.no)}</p>` : ""}
+    ${e.b && BOOK.find(b => b.id === e.b) ? `<p>${isDone(e.b) ? `<span class="tag done">✓ הוזמן${DRAFT.notes[e.b] ? " · " + esc(DRAFT.notes[e.b]) : ""}</span>` : `<span class="tag need">עוד לא הוזמן</span> <a href="${BOOK.find(b=>b.id===e.b).u}" target="_blank" rel="noopener">להזמנה ↗</a>`}</p>` : ""}
+    ${e.doc ? `<div class="acts" style="margin-bottom:10px">${docLinks(e.doc)}</div>` : ""}
+    ${p ? `<h3 style="font-size:17px;margin:12px 0 4px">📍 ${esc(p.he)}</h3>${placeBody(p)}${fromPrev}` : ""}`, e.ti);
+}
+function openPlace(k){
+  const p = PL[k];
+  const evs = EV.filter(e => e.p === k);
+  sheet(`${sheetHead(p.he)}${placeBody(p)}${evs.length ? `<h3 style="font-size:17px;margin:14px 0 6px">בלו״ז</h3><div class="list">${evs.map(e => `<div class="small">• ${esc(DAYS[e.d].short)} ${e.t} – ${esc(e.ti)}</div>`).join("")}</div>` : ""}`, p.he);
+}
+function openFood(i){ const f = FOOD[i]; sheet(`${sheetHead(f.n)}<p class="small"><span class="tag fl">${esc(f.tag)}</span> ${esc(f.no)}</p>${placeBody({q:f.q,ll:f.ll,w:f.w})}`, f.n); }
+
+/* ============ SOS ============ */
+function openSOS(){
+  const me = meStore();
+  if(!me){
+    sheet(`${sheetHead("🆘 מי אני?")}<p>בוחרים פעם אחת, ומאז ה-SOS שולח ישר לשני.</p><div class="acts"><button class="btn red" data-pickme="yoni" type="button">אני יוני</button><button class="btn red" data-pickme="dani" type="button">אני דני</button></div>`, "מי אני");
+    document.querySelectorAll("[data-pickme]").forEach(b => b.onclick = () => { store.set("gr_me", b.dataset.pickme); openSOS(); });
+    return;
+  }
+  const to = PEOPLE[other(me)];
+  sheet(`${sheetHead("🆘 מצוקה")}<p>שולח לוואטסאפ של <b>${esc(to.he)}</b> את המיקום שלך.</p><p id="sosMsg" class="small muted">מאתר מיקום…</p><div class="acts" id="sosActs"></div>
+    <p class="small" style="margin-top:12px">חירום באיטליה: <b>112</b> · ${esc(to.he)}: <span dir="ltr">${to.show}</span></p><button class="btn ghost sm" type="button" id="sosSwap">זה לא ${esc(PEOPLE[me].he)}? להחליף</button>`, "מצוקה");
+  $("sosSwap").onclick = () => { store.set("gr_me", other(me)); openSOS(); };
+  const send = loc => {
+    const txt = `🆘 ${PEOPLE[me].he} צריך/ה עזרה עכשיו ברומא.` + (loc ? `\nהמיקום שלי: https://maps.google.com/?q=${loc[0]},${loc[1]}` : `\n(לא הצלחתי לאתר מיקום – אשלח מיקום מהוואטסאפ)`);
+    const u = `https://wa.me/${to.wa}?text=${encodeURIComponent(txt)}`;
+    $("sosMsg").textContent = loc ? "המיקום נמצא. לוחצים לשליחה:" : "לא הצלחתי לאתר מיקום. אפשר לשלוח בלי, ולשתף מיקום מתוך הוואטסאפ.";
+    $("sosActs").innerHTML = `<a class="btn red" href="${u}" target="_blank" rel="noopener">🆘 שליחה ל${esc(to.he)} בוואטסאפ</a>`;
+  };
+  let done = false;
+  const t = setTimeout(() => { if(!done){ done = true; send(null); } }, 7000);
+  try{
+    navigator.geolocation.getCurrentPosition(p => { if(done) return; done = true; clearTimeout(t); send([p.coords.latitude.toFixed(5), p.coords.longitude.toFixed(5)]); },
+      () => { if(done) return; done = true; clearTimeout(t); send(null); }, {enableHighAccuracy:true, timeout:6500, maximumAge:60000});
+  }catch(e){ done = true; clearTimeout(t); send(null); }
+}
+
+/* ============ CALENDAR (.ics) ============ */
+const icsEsc = s => String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const icsT = ts => new Date(ts).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+function buildICS(){
+  const L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Groshar//Roma 2027//HE","CALSCALE:GREGORIAN","X-WR-CALNAME:רומא 2027"];
+  EV.filter(e => e.k !== "r").forEach(e => {
+    const p = e.p ? PL[e.p] : null;
+    L.push("BEGIN:VEVENT", `UID:roma2027-${e.i}@groshar`, `DTSTAMP:${icsT(Date.now())}`, `DTSTART:${icsT(e.ts)}`, `DTEND:${icsT(e.ts + Math.max(15,e.dur)*60000)}`,
+      `SUMMARY:${icsEsc(e.ti)}`, `DESCRIPTION:${icsEsc(e.no||"")}`, p ? `LOCATION:${icsEsc(p.q)}` : "LOCATION:Ben Gurion Airport",
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(e.ti),"TRIGGER:-PT30M","END:VALARM","END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  return L.join("\r\n");
+}
+async function downloadICS(){
+  const data = buildICS(), filename = "roma-2027.ics";
+  try{
+    if(window.claude && window.claude.use){ const dl = await window.claude.use("downloads"); if(dl){ await dl.save({filename, data}); return; } }
+  }catch(e){ return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data],{type:"text/calendar"})); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ============ SAVE (republish the page with the new shared state) ============ */
+const dirty = () => JSON.stringify(DRAFT) !== JSON.stringify(STATE);
+function renderSaveBar(){
+  const b = $("savebar");
+  if(!CAN_EDIT || !dirty()){ b.innerHTML = ""; return; }
+  b.innerHTML = `<div class="savebar"><div class="in gut"><b style="flex:1">יש שינויים שלא נשמרו</b><span id="saveMsg" class="small"></span><button class="btn ghost sm" type="button" id="undo">ביטול</button><button class="btn ink sm" type="button" id="saveBtn">שמירה</button></div></div>`;
+  $("undo").onclick = () => { DRAFT = JSON.parse(JSON.stringify(STATE)); renderView(); renderSaveBar(); };
+  $("saveBtn").onclick = save;
+}
+function buildDoc(state){
+  const style = $("app-style").textContent, script = $("app-script").textContent;
+  const json = JSON.stringify(state).replace(/</g,"\\u003c");
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>'
+    + HEAD_TAGS + '<style id="app-style">' + style + '</style>\n' + SHELL
+    + '<script type="application/json" id="state">' + json + '<\/script>\n<script id="app-script">' + script + '<\/script></body></html>';
+}
+async function save(){
+  const msg = $("saveMsg"), btn = $("saveBtn"); btn.disabled = true; msg.textContent = "שומר…";
+  const nowP = romeParts(Date.now());
+  if(DRAFT.announce !== STATE.announce) DRAFT.announceDate = `${nowP.y}-${nowP.m}-${nowP.d}`;
+  try{
+    const art = await window.claude.use("artifact");
+    if(!art){ msg.textContent = "אין הרשאת שמירה"; btn.disabled = false; return; }
+    await art.publish(buildDoc(DRAFT));
+  }catch(err){
+    const c = err && err.code;
+    if(c === "conflict") return;
+    if(["not_writer","not_granted","not_declared","consent_required","capability_disabled"].includes(c)){ CAN_EDIT = false; renderAll(); return; }
+    msg.textContent = "השמירה לא הצליחה. נסו שוב."; btn.disabled = false;
+  }
+}
+
+/* ============ ASK CLAUDE ============ */
+let SAMPLE = null, CHAT = [], CHATCTL = null;
+function tripContext(){
+  const lines = EV.map(e => `${DAYS[e.d].he} ${e.il ? e.il+" (שעון ישראל)" : e.t} – ${e.ti}${e.k==="r"?" [המלצה]":""}${e.p?` @ ${PL[e.p].he} (${PL[e.p].q})`:""}${e.no?` – ${e.no}`:""}${e.b?` – ${isDone(e.b)?"הוזמן":"עוד לא הוזמן"}`:""}`);
+  const food = FOOD.map(f => `${f.n} (${AREAS.find(a=>a.k===f.a).he}, ${f.tag}): ${f.no}`);
+  return `את/ה עוזר/ת טיול חם/ה ותמציתי/ת ליוני ודני, זוג ישראלי בטיול לרומא 5–8 בפברואר 2027. שניהם כבר היו ברומא; אוהבים אוכל טוב, מקומות מעניינים וברים נחמדים בערבים. ענו בעברית, קצר, בלי מרקדאון כבד. אם לא בטוחים בשעות פתיחה או מחירים – אמרו לבדוק.
+עכשיו ברומא: ${hm(Date.now())} (${new Date().toISOString()}).
+מלון: Radisson Collection Roma Antica, Via delle Botteghe Oscure 46.
+הלו״ז:
+${lines.join("\n")}
+מסעדות ברשימה:
+${food.join("\n")}`;
+}
+function renderFab(){
+  if(!SAMPLE || $("fab")) return;
+  document.body.insertAdjacentHTML("beforeend", `<button class="fab" id="fab" type="button">✳︎ שאלו את Claude</button>`);
+  $("fab").onclick = openChat;
+}
+function openChat(){
+  const sugs = ["איך מגיעים מהמלון לזומה?","מה הלו״ז שלנו מחר?","איפה אוכלים קרצ׳ופי ליד המלון?","מה עושים אם יורד גשם?"];
+  sheet(`${sheetHead("שאלו את Claude")}<div class="msgs" id="msgs"></div>${CHAT.length ? "" : `<div class="chips" id="sugs">${sugs.map(q => `<button type="button" class="chip" data-sug="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}
+    <label class="small muted" for="chatBox" style="display:block;margin-top:10px">שאלה</label><div class="row"><textarea class="field" id="chatBox" rows="2" style="flex:1"></textarea><button class="btn red" type="button" id="chatSend">שליחה</button></div>
+    <p class="small muted">Claude מכיר את הלו״ז והמקומות. התשובות משתמשות בחשבון Claude שלכם.</p>`, "שאלו את Claude");
+  drawMsgs();
+  document.querySelectorAll("[data-sug]").forEach(b => b.onclick = () => { $("chatBox").value = b.dataset.sug; send(); });
+  $("chatSend").onclick = send;
+  $("chatBox").onkeydown = e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); } };
+}
+function drawMsgs(live){
+  const box = $("msgs"); if(!box) return;
+  box.innerHTML = "";
+  CHAT.forEach(m => { const d = document.createElement("div"); d.className = "msg " + (m.role === "user" ? "me" : "ai"); d.textContent = m.content; box.appendChild(d); });
+  if(live){ const d = document.createElement("div"); d.className = "msg ai"; d.id = "live"; d.textContent = live; box.appendChild(d); }
+  box.scrollTop = box.scrollHeight;
+}
+async function send(){
+  const box = $("chatBox"), btn = $("chatSend"); const q = box.value.trim(); if(!q || CHATCTL) return;
+  box.value = ""; CHAT.push({role:"user", content:q}); const s = $("sugs"); if(s) s.remove();
+  drawMsgs("חושב…");
+  CHATCTL = new AbortController(); btn.textContent = "עצירה"; btn.onclick = () => CHATCTL && CHATCTL.abort();
+  try{
+    const { text } = await SAMPLE([{role:"user", content: tripContext()}, {role:"assistant", content:"הבנתי. במה אפשר לעזור?"}, ...CHAT.slice(-12)], { cache:false, signal: CHATCTL.signal, onText: ({text}) => { const l = $("live"); if(l){ l.textContent = text; const b = $("msgs"); b.scrollTop = b.scrollHeight; } } });
+    CHAT.push({role:"assistant", content:text});
+  }catch(e){
+    if(e && e.text) CHAT.push({role:"assistant", content:e.text});
+    else if(!(e && e.code === "cancelled")) CHAT.push({role:"assistant", content: e && e.code === "rate_limited" ? "יותר מדי שאלות ברצף. נסו שוב עוד דקה." : "לא הצלחתי לענות כרגע."});
+  }
+  CHATCTL = null; drawMsgs(); const b2 = $("chatSend"); if(b2){ b2.textContent = "שליחה"; b2.onclick = send; }
+}
+
+/* ============ WIRING ============ */
+function wire(v){
+  v.querySelectorAll("[data-ev]").forEach(c => { c.onclick = e => { if(e.target.closest("a,button")) return; openEvent(+c.dataset.ev); }; c.onkeydown = e => { if((e.key==="Enter"||e.key===" ") && e.target === c){ e.preventDefault(); openEvent(+c.dataset.ev); } }; });
+  v.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { DAY = +b.dataset.day; renderView(); });
+  v.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { SCHMODE = b.dataset.mode; store.set("gr_schmode", SCHMODE); renderView(); });
+  const as = v.querySelector("#attrSel"); if(as) as.onchange = () => { ATTR = as.value; renderView(); };
+  const sq = v.querySelector("#schQ"); if(sq) sq.oninput = () => { QUERY = sq.value; const b = $("schBody"); if(QUERY.trim()){ b.innerHTML = searchResults(QUERY); wire(b); } else { renderView(); const s2 = $("schQ"); if(s2) s2.focus(); } };
+  v.querySelectorAll("[data-mapday]").forEach(b => b.onclick = () => { MAPDAY = b.dataset.mapday; renderView(); });
+  const mf = v.querySelector("#mapFood"); if(mf) mf.onclick = () => { MAPFOOD = !MAPFOOD; renderView(); };
+  v.querySelectorAll("[data-place]").forEach(g => { g.onclick = () => openPlace(g.dataset.place); g.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openPlace(g.dataset.place); } }; });
+  v.querySelectorAll("[data-food]").forEach(g => { g.onclick = () => openFood(+g.dataset.food); g.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openFood(+g.dataset.food); } }; });
+  v.querySelectorAll("[data-area]").forEach(b => b.onclick = () => { AREA = b.dataset.area; renderView(); });
+  const co = v.querySelector("#chOk"); if(co) co.onclick = () => { store.set("gr_seen_ch", CHANGES.map(c => c.at).sort().slice(-1)[0]); renderView(); };
+  v.querySelectorAll("[data-book]").forEach(c => c.onchange = () => { DRAFT.done[c.dataset.book] = c.checked; c.closest(".check").classList.toggle("done", c.checked); renderSaveBar(); });
+  v.querySelectorAll("[data-note]").forEach(i => i.oninput = () => { const k = i.dataset.note; if(i.value.trim()) DRAFT.notes[k] = i.value.trim(); else delete DRAFT.notes[k]; renderSaveBar(); });
+  const an = v.querySelector("#annIn"); if(an) an.oninput = () => { DRAFT.announce = an.value.trim(); renderSaveBar(); };
+  v.querySelectorAll("[data-pack]").forEach(c => c.onchange = () => { const s = store.get("gr_pack",{}); s[c.dataset.pack] = c.checked; store.set("gr_pack", s); c.closest(".check").classList.toggle("done", c.checked); });
+  v.querySelectorAll("[data-me]").forEach(b => b.onclick = () => { store.set("gr_me", b.dataset.me); renderView(); });
+  const e = $("eur"), i = $("ils"), r = $("rate");
+  if(e){ const rt = () => parseFloat(r.value) || 3.9;
+    e.oninput = () => { i.value = e.value === "" ? "" : (parseFloat(e.value)*rt()).toFixed(2); };
+    i.oninput = () => { e.value = i.value === "" ? "" : (parseFloat(i.value)/rt()).toFixed(2); };
+    r.oninput = () => { store.set("gr_rate", rt()); e.oninput(); }; }
+  const ca = $("cpAddr"); if(ca) ca.onclick = async () => { try{ await navigator.clipboard.writeText("Radisson Collection Hotel, Roma Antica, Via delle Botteghe Oscure 46, 00186 Roma"); ca.textContent = "הועתק ✓"; }catch(err){ ca.textContent = "סמנו והעתיקו ידנית"; } };
+  const i2 = $("icsBtn2"); if(i2) i2.onclick = downloadICS;
+}
+
+/* ============ BOOT ============ */
+const HEAD_TAGS = '<title>Roma Groshar 2027</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap">\n';
+const SHELL = document.getElementById("app").outerHTML.replace(/<header class="top">[\s\S]*?<\/header>/, '<header class="top"><div class="in gut" id="top"></div></header>').replace(/<main class="gut" id="view">[\s\S]*?<\/main>/, '<main class="gut" id="view"></main>')
+  + '\n<nav class="tabs" aria-label="ניווט"><div class="in gut" id="tabs"></div></nav>\n<div id="savebar"></div>\n<div id="sheet"></div>\n';
+window.addEventListener("hashchange", () => { closeSheet(); window.scrollTo(0,0); renderAll(); });
+setInterval(() => { if(route() === "now" && !$("scrim")) { renderTop(); renderView(); } }, 60000);
+renderAll();
+loadWeather();
+if(window.claude && window.claude.use){
+  window.claude.use("artifact").then(a => { if(a){ CAN_EDIT = true; if(route() === "more") renderView(); } }).catch(() => {});
+  window.claude.use("sample").then(s => { if(s){ SAMPLE = s; renderFab(); } }).catch(() => {});
+}
+if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)){ navigator.serviceWorker.register("sw.js").catch(() => {}); }
+})();
+</script>
+</body></html>
