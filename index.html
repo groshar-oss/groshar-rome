@@ -123,6 +123,12 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 .msg.me{background:var(--ink);color:var(--cream);align-self:flex-start;max-width:85%}
 .msg.ai{background:var(--panel);border:2px solid var(--ink);max-width:95%;align-self:flex-end}
 .nowcard{border-width:3px}
+.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary h2{font-size:20px;color:var(--red);margin:0}
+.cat>summary::after{content:"◂";color:var(--red);font-size:18px;transition:transform .15s}
+.cat[open]>summary::after{transform:rotate(-90deg)}
+.catbody{padding-top:10px}
 .fold summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center;list-style:none}
 .fold summary::-webkit-details-marker{display:none}
 .fold summary::before{content:"◂";margin-left:8px;color:var(--red);transition:transform .15s}
@@ -632,6 +638,16 @@ function viewFood(){
 
 /* ============ MORE ============ */
 let CAN_EDIT = false;
+/* every "<section><h2>" in the More tab becomes a collapsible category; open state is kept per phone */
+function collapseCats(html){
+  const open = store.get("gr_open", {}), cats = [];
+  const body = html.replace(/<section class="sec"><h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g, (m, title, inner) => {
+    const id = "cat" + cats.length; cats.push([id, title.replace(/<[^>]+>/g,"")]);
+    return `<details class="sec cat" id="${id}" data-cat="${id}"${open[id] ? " open" : ""}><summary><h2>${title}</h2></summary><div class="catbody">${inner}</div></details>`;
+  });
+  const idx = `<section class="sec"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>קטגוריות</b><span class="row"><button class="btn ghost sm" type="button" id="catOpen">פתיחת הכול</button><button class="btn ghost sm" type="button" id="catClose">סגירת הכול</button></span></div><div class="chips">${cats.map(([id,t]) => `<button type="button" class="chip" data-jump="${id}">${esc(t)}</button>`).join("")}</div></section>`;
+  return idx + body;
+}
 function viewMore(){
   const me = meStore();
   const book = BOOK.map(b => `<div class="check${isDone(b.id)?" done":""}"><input type="checkbox" id="bk-${b.id}" data-book="${b.id}" ${isDone(b.id)?"checked":""} ${CAN_EDIT?"":"disabled"}><div style="flex:1;min-width:0"><label class="t" for="bk-${b.id}">${b.urgent && !isDone(b.id) ? '<span class="urg">דחוף · </span>' : ""}${esc(b.he)}</label>
@@ -641,19 +657,19 @@ function viewMore(){
   const packS = store.get("gr_pack", {});
   const pack = PACK.map((p,i) => `<div class="check${packS[i]?" done":""}"><input type="checkbox" id="pk-${i}" data-pack="${i}" ${packS[i]?"checked":""}><label class="t" for="pk-${i}">${esc(p)}</label></div>`).join("");
   const rate = store.get("gr_rate", 3.9);
-  return `
+  return collapseCats(`
   <section class="sec"><h2>📋 לפני הטיסה</h2><div class="panel">${[...TL].sort((a,b) => a.at.localeCompare(b.at)).map(tlRow).join("")}</div><div class="small muted" style="margin-top:6px">פריטי הזמנה מסומנים ברשימת "עוד להזמין". את השאר מסמנים כאן, והסימון נשמר בטלפון.</div></section>
   <section class="sec"><h2>הזמנות</h2><div class="panel">${conf}</div></section>
   <section class="sec"><h2>עוד להזמין</h2><div class="panel">${book}</div>${CAN_EDIT ? "" : `<div class="small muted" style="margin-top:6px">סימון ושמירה זמינים בגרסת העריכה ב-Claude.</div>`}</section>
   ${CAN_EDIT ? `<section class="sec"><h2>הודעה בראש המסך</h2><label class="small muted" for="annIn">תופיע במסך "עכשיו"</label><textarea class="field" id="annIn" rows="2">${esc(DRAFT.announce||"")}</textarea></section>` : ""}
-  <section class="sec"><h2>🚕 תחבורה</h2><details class="panel fold"><summary>מוניות</summary><dl class="kv" style="margin-top:8px">
+  <section class="sec"><h2>🚕 תחבורה</h2><details class="panel fold" open><summary>מוניות</summary><dl class="kv" style="margin-top:8px">
     <dt>מונית עירונית</dt><dd>060609</dd><dt>Radio Taxi</dt><dd>06 3570</dd><dt>Pronto Taxi</dt><dd>06 6645</dd><dt>Samarcanda (24 שע׳)</dt><dd>06 5551</dd></dl>
     <div class="small" style="margin-top:8px">מפיומיצ׳ינו לתוך החומות: <b>תעריף קבוע €55</b> לנסיעה, כולל הכול. רק מוניות לבנות רשמיות. אפליקציה: FREE NOW.</div></details>
-    <details class="panel fold" style="margin-top:8px"><summary>מטרו, אוטובוס וטראם</summary><ul class="small" style="margin:8px 0 0;padding-right:18px">
+    <details class="panel fold" open style="margin-top:8px"><summary>מטרו, אוטובוס וטראם</summary><ul class="small" style="margin:8px 0 0;padding-right:18px">
     <li style="margin-bottom:6px">משלמים בהצמדת כרטיס אשראי ללא מגע או טלפון (Tap&amp;Go), בשער המטרו ובקורא שבאוטובוס ובטראם. מצמידים בכל עלייה.</li>
     <li style="margin-bottom:6px">נסיעה: €1.50 ל-100 דקות (כניסה אחת למטרו, ואוטובוסים בלי הגבלה). תקרה יומית €8.50 באותו כרטיס.</li>
     <li>כל אחד מצמיד כרטיס משלו.</li></ul></details>
-    <details class="panel fold" style="margin-top:8px"><summary>שביתות</summary><div class="small" style="margin-top:8px">שביתות תחבורה באיטליה נפוצות ומתפרסמות מראש. לבדוק כמה ימים לפני הטיסה: <a href="https://www.mit.gov.it/calendario-scioperi" target="_blank" rel="noopener">לוח השביתות של משרד התחבורה ↗</a></div></details></section>
+    <details class="panel fold" open style="margin-top:8px"><summary>שביתות</summary><div class="small" style="margin-top:8px">שביתות תחבורה באיטליה נפוצות ומתפרסמות מראש. לבדוק כמה ימים לפני הטיסה: <a href="https://www.mit.gov.it/calendario-scioperi" target="_blank" rel="noopener">לוח השביתות של משרד התחבורה ↗</a></div></details></section>
   <section class="sec"><h2>🎭 מה קורה ברומא 5–8.2</h2><div class="panel list">
     <div><b>סוף שבוע של קרנבל</b><div class="small muted">אין כבר קרנבל רומאי גדול, אבל במאפיות יש פראפה וקסטניולה.</div></div>
     <div><b>בלט: Terza Sinfonia di Mahler</b> · האופרה של רומא<div class="small muted">שישי 20:00, שבת 18:00, ראשון 16:30 · כוריאוגרפיה של ג׳ון נוימאייר</div><a class="small" href="https://www.operaroma.it/en/shows/terza-sinfonia-di-mahler/" target="_blank" rel="noopener">פרטים וכרטיסים ↗</a></div>
@@ -664,9 +680,9 @@ function viewMore(){
     <div><b>כדורגל: רומא נגד טורינו</b> · סטאדיו אולימפיקו<div class="small muted">ראשון 7.2 · השעה עוד לא נקבעה, והתאריך עשוי לזוז</div></div>
     <div><b>רוגבי: סקוטלנד נגד איטליה</b> · שש האומות<div class="small muted">שבת 6.2, באדינבורו · אפשר לראות בפאב, השעה עוד לא פורסמה</div></div>
   </div></section>
-  <section class="sec"><h2>🇮🇹 איטלקית לשולחן</h2><details class="panel fold"><summary>משפטים שימושיים</summary><div class="list" style="margin-top:8px">${PHRASES.map(([he,it,pr]) => `<div class="phr"><div class="small muted">${esc(he)}</div><div class="itl" lang="it" dir="ltr">${esc(it)}</div><div class="small">${esc(pr)}</div></div>`).join("")}</div></details>
-    <details class="panel fold" style="margin-top:8px"><summary>להזמין קפה</summary><div class="list" style="margin-top:8px">${COFFEE.map(([he,it]) => `<div class="phr"><div class="small muted">${esc(he)}</div><div class="itl" lang="it" dir="ltr">${esc(it)}</div></div>`).join("")}</div></details>
-    <details class="panel fold" style="margin-top:8px"><summary>טיפים: קופרטו, טיפ וקפה</summary><ul class="small" style="margin:8px 0 0;padding-right:18px">${TIPS.map(t => `<li style="margin-bottom:6px">${esc(t)}</li>`).join("")}</ul></details></section>
+  <section class="sec"><h2>🇮🇹 איטלקית לשולחן</h2><details class="panel fold" open><summary>משפטים שימושיים</summary><div class="list" style="margin-top:8px">${PHRASES.map(([he,it,pr]) => `<div class="phr"><div class="small muted">${esc(he)}</div><div class="itl" lang="it" dir="ltr">${esc(it)}</div><div class="small">${esc(pr)}</div></div>`).join("")}</div></details>
+    <details class="panel fold" open style="margin-top:8px"><summary>להזמין קפה</summary><div class="list" style="margin-top:8px">${COFFEE.map(([he,it]) => `<div class="phr"><div class="small muted">${esc(he)}</div><div class="itl" lang="it" dir="ltr">${esc(it)}</div></div>`).join("")}</div></details>
+    <details class="panel fold" open style="margin-top:8px"><summary>טיפים: קופרטו, טיפ וקפה</summary><ul class="small" style="margin:8px 0 0;padding-right:18px">${TIPS.map(t => `<li style="margin-bottom:6px">${esc(t)}</li>`).join("")}</ul></details></section>
   <section class="sec"><h2>🆘 חירום</h2><div class="panel"><dl class="kv">
     <dt>חירום באיטליה</dt><dd>112</dd>
     <dt>שגרירות ישראל</dt><dd>+39 06 3619 8586</dd>
@@ -676,7 +692,7 @@ function viewMore(){
     <dt>יוני</dt><dd>${PEOPLE.yoni.show}</dd>
     <dt>דני</dt><dd>${PEOPLE.dani.show}</dd>
   </dl><div class="small muted" style="margin-top:8px">השגרירות: Via Michele Mercati 14</div></div></section>
-  <section class="sec"><h2>🚕 כתובת המלון לנהג</h2><div class="it">Radisson Collection Hotel, Roma Antica<br>Via delle Botteghe Oscure, 46<br>00186 Roma<br><span style="font-family:var(--f-body);font-size:16px">Per favore, mi porti a questo indirizzo.</span></div>
+  <section class="sec"><h2>📍 כתובת המלון לנהג</h2><div class="it">Radisson Collection Hotel, Roma Antica<br>Via delle Botteghe Oscure, 46<br>00186 Roma<br><span style="font-family:var(--f-body);font-size:16px">Per favore, mi porti a questo indirizzo.</span></div>
     <div class="acts" style="margin-top:8px"><button class="btn ghost sm" type="button" id="cpAddr">העתקה</button><a class="btn red sm" href="${mapsDir(PL.hotel,"driving")}" target="_blank" rel="noopener">🧭 ניווט למלון</a></div></section>
   <section class="sec"><h2>מחשבון ₪ ↔ €</h2><div class="panel calc">
     <div><label for="eur">אירו</label><input class="field" id="eur" type="number" inputmode="decimal" placeholder="€"></div>
@@ -686,7 +702,7 @@ function viewMore(){
   <section class="sec"><h2>📅 יומן</h2><div class="panel"><div class="small">כל המסלול כקובץ יומן, עם תזכורת חצי שעה לפני כל פעילות.</div><button class="btn red" style="margin-top:10px" type="button" id="icsBtn2">הורדת קובץ יומן</button></div></section>
   <section class="sec"><h2>מי אני בטלפון הזה</h2><div class="panel"><div class="small muted">משמש לכפתור ה-SOS: המיקום נשלח לשני.</div><div class="seg" style="margin-top:8px"><button type="button" data-me="yoni" aria-pressed="${me==="yoni"}">אני יוני</button><button type="button" data-me="dani" aria-pressed="${me==="dani"}">אני דני</button></div></div></section>
   <section class="sec"><h2>רשימת ציוד</h2><div class="panel">${pack}</div></section>
-  <section class="sec"><a class="btn ghost" href="${DRIVE.folder}" target="_blank" rel="noopener">📁 תיקיית הטיול בדרייב ↗</a></section>`;
+  <section class="sec"><a class="btn ghost" href="${DRIVE.folder}" target="_blank" rel="noopener">📁 תיקיית הטיול בדרייב ↗</a></section>`);
 }
 
 /* ============ SHEETS ============ */
@@ -865,6 +881,11 @@ function wire(v){
   v.querySelectorAll("[data-book]").forEach(c => c.onchange = () => { DRAFT.done[c.dataset.book] = c.checked; c.closest(".check").classList.toggle("done", c.checked); renderSaveBar(); });
   v.querySelectorAll("[data-note]").forEach(i => i.oninput = () => { const k = i.dataset.note; if(i.value.trim()) DRAFT.notes[k] = i.value.trim(); else delete DRAFT.notes[k]; renderSaveBar(); });
   const an = v.querySelector("#annIn"); if(an) an.oninput = () => { DRAFT.announce = an.value.trim(); renderSaveBar(); };
+  v.querySelectorAll("[data-cat]").forEach(d => d.ontoggle = () => { const o = store.get("gr_open",{}); o[d.dataset.cat] = d.open; store.set("gr_open", o); });
+  const setAll = val => { const o = {}; v.querySelectorAll("[data-cat]").forEach(d => { d.open = val; o[d.dataset.cat] = val; }); store.set("gr_open", o); };
+  const co2 = v.querySelector("#catOpen"); if(co2) co2.onclick = () => setAll(true);
+  const cc2 = v.querySelector("#catClose"); if(cc2) cc2.onclick = () => setAll(false);
+  v.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => { const d = $(b.dataset.jump); if(!d) return; d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); });
   v.querySelectorAll("[data-tl]").forEach(c => c.onchange = () => { const s = store.get("gr_tl",{}); s[c.dataset.tl] = c.checked; store.set("gr_tl", s); renderView(); });
   v.querySelectorAll("[data-pack]").forEach(c => c.onchange = () => { const s = store.get("gr_pack",{}); s[c.dataset.pack] = c.checked; store.set("gr_pack", s); c.closest(".check").classList.toggle("done", c.checked); });
   v.querySelectorAll("[data-me]").forEach(b => b.onclick = () => { store.set("gr_me", b.dataset.me); renderView(); });
