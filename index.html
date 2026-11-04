@@ -481,7 +481,7 @@ function viewSchedule(){
     body = `<label class="small muted" for="attrSel">מקום</label><select class="field" id="attrSel">${keys.map(k => `<option value="${k}"${k===sel?" selected":""}>${esc(PL[k].he)}</option>`).join("")}</select>
       <div class="panel" style="margin-top:10px"><div class="small">${esc(PL[sel].t||"")}</div><div class="acts" style="margin-top:8px"><a class="btn red sm" href="${mapsDir(PL[sel])}" target="_blank" rel="noopener">🧭 הגעה</a>${PL[sel].w ? `<a class="btn ghost sm" href="${PL[sel].w}" target="_blank" rel="noopener">אתר ↗</a>` : ""}</div></div>
       <div class="list" style="margin-top:10px">${EV.filter(e => e.p === sel).map(e => evCard(e,{day:1})).join("")}</div>`;
-  } else body = dayButtons(DAY,"data-day") + dayList(DAY);
+  } else body = dayButtons(DAY,"data-day") + `<div class="small muted" style="text-align:center;margin-top:4px">⇆ מחליקים לצדדים כדי לעבור בין הימים</div>` + dayList(DAY);
   return `<section class="sec"><div class="list">${mode}${search}</div></section><section class="sec" id="schBody">${body}</section>`;
 }
 
@@ -752,6 +752,30 @@ const HEAD_TAGS = '<title>Roma Groshar 2027</title>\n<meta name="claude:viewport
 const SHELL = document.getElementById("app").outerHTML.replace(/<header class="top">[\s\S]*?<\/header>/, '<header class="top"><div class="in gut" id="top"></div></header>').replace(/<main class="gut" id="view">[\s\S]*?<\/main>/, '<main class="gut" id="view"></main>')
   + '\n<nav class="tabs" aria-label="ניווט"><div class="in gut" id="tabs"></div></nav>\n<div id="savebar"></div>\n<div id="sheet"></div>\n';
 window.addEventListener("hashchange", () => { closeSheet(); window.scrollTo(0,0); renderAll(); });
+(function(){
+  let sx = null, sy = 0;
+  const v = $("view");
+  v.addEventListener("touchstart", e => {
+    sx = null;
+    if(route() !== "schedule" || SCHMODE === "attr" || QUERY.trim() || e.touches.length !== 1) return;
+    if(e.target.closest(".days, select, input, textarea")) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  v.addEventListener("touchend", e => {
+    if(sx === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if(Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const nd = Math.max(0, Math.min(DAYS.length - 1, DAY + (dx > 0 ? 1 : -1)));
+    if(nd === DAY) return;
+    DAY = nd; renderView();
+    const vv = $("view");
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      vv.style.transition = "none"; vv.style.opacity = ".35"; vv.style.transform = `translateX(${(dx > 0 ? -1 : 1) * 24}px)`;
+      requestAnimationFrame(() => { vv.style.transition = "opacity .2s, transform .2s"; vv.style.opacity = "1"; vv.style.transform = "none"; });
+    }
+    const p = vv.querySelector('.days [aria-pressed="true"]'); if(p && p.scrollIntoView) p.scrollIntoView({block:"nearest", inline:"center"});
+  }, {passive:true});
+})();
 setInterval(() => { if(route() === "now" && !$("scrim")) { renderTop(); renderView(); } }, 60000);
 renderAll();
 loadWeather();
