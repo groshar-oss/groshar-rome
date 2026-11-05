@@ -397,6 +397,39 @@ const CHANGES = [
 ].filter(c => c.he);
 
 const RAIN = {"0": [{"he": "הפנתיאון מבפנים", "no": "כניסה €7, כל יום 9:00–19:00 · 5 דק׳ מהמלון", "q": "Pantheon, Roma"}, {"he": "פאלאצו אלטמפס", "no": "פסלים עתיקים בארמון מהרנסנס · שלישי–ראשון 9:00–19:00, €15, בלי הזמנה · ליד פיאצה נבונה", "q": "Palazzo Altemps, Roma", "w": "https://cultura.gov.it/luogo/museo-nazionale-romano-palazzo-altemps"}, {"he": "תערוכת קנדינסקי בפאלאצו בונפרטה", "no": "עד 14.2 · ליד פיאצה ונציה, 5 דק׳ מהמלון", "q": "Palazzo Bonaparte, Piazza Venezia 5, Roma", "w": "https://www.finestresullarte.info/musei-sedi-gallerie/palazzo-bonaparte"}], "1": [{"he": "גלריה בורגזה במקום האפריטיבו", "no": "ברניני וקרוואג׳ו · חובה להזמין משבצת של שעתיים, האחרונה ב-17:45 · €16 + €2 · טל׳ +39 06 32810", "q": "Galleria Borghese, Roma", "w": "https://galleriaborghese.cultura.gov.it/en/visita/info-biglietti/"}, {"he": "התערוכה Food. Il gusto nell'arte", "no": "אוכל באמנות, בקלויסטר של ברמנטה ליד נבונה · עד 29.3", "q": "Chiostro del Bramante, Roma"}], "2": [{"he": "המוזיאון היהודי ובית הכנסת הגדול במקום פורטה פורטזה", "no": "פתוח בראשון מ-10:00 (נסגר ב-16:30 או ב-19:00, לבדוק) · סגור בשבת · טל׳ 06 6840 0661 · ממש ליד Nonna Betta", "q": "Museo Ebraico di Roma, Via Catalana, Roma", "w": "https://museoebraico.roma.it"}], "3": [{"he": "המוזיאונים הקפיטוליניים במקום האוונטינו", "no": "פתוחים גם בשני, 9:30–19:30 · 8 דק׳ מהמלון", "q": "Musei Capitolini, Roma", "w": "https://museicapitolini.org/en/informazioni_pratiche/orari_e_indirizzi"}, {"he": "גלריה דוריה פמפילי", "no": "פתוחה גם בשני, 9:00–19:00 · אם לא הספקתם בראשון", "q": "Galleria Doria Pamphilj, Via del Corso 305, Roma"}]};
+/* curated pizzerias: s = quality (3 = among Rome's best) */
+const PIZZA = [
+  {n:"Seu Pizza Illuminati", st:"פיצה עגולה יצירתית", s:3, ll:[41.8806,12.4701], q:"Seu Pizza Illuminati, Via Angelo Bargoni 10, Roma", no:"בדירוגי הפיצריות המובילות באיטליה · ערב, כדאי להזמין"},
+  {n:"Pizzarium Bonci", st:"פיצה במשקל (al taglio)", s:3, ll:[41.9067,12.4466], q:"Pizzarium Bonci, Via della Meloria 43, Roma", no:"הפיצה במשקל המפורסמת של רומא · ליד הוותיקן"},
+  {n:"Antico Forno Roscioli", st:"פיצה ביאנקה ובמשקל", s:3, ll:[41.8941,12.4738], q:"Antico Forno Roscioli, Via dei Chiavari 34, Roma", no:"מאפייה מפורסמת · מעולה גם לבוקר"},
+  {n:"Emma Pizzeria", st:"רומאית דקה", s:2, ll:[41.8946,12.4748], q:"Emma Pizzeria, Via del Monte della Farina 28, Roma", no:"פיצריה עם ישיבה נוחה, ליד קמפו דה פיורי", w:"https://emmapizzeria.com/wp-content/uploads/2025/12/MENU_WEB-INGLESE_Aprile2025.pdf"},
+  {n:"Forno Campo de' Fiori", st:"פיצה ביאנקה ואדומה", s:2, ll:[41.8955,12.4718], q:"Forno Campo de' Fiori, Roma", no:"מאפייה ותיקה בכיכר, אוכלים בעמידה"},
+  {n:"Da Baffetto", st:"רומאית דקה", s:2, ll:[41.8988,12.4699], q:"Pizzeria Da Baffetto, Via del Governo Vecchio 114, Roma", no:"מוסד ותיק ליד נבונה · תורים בערב"},
+  {n:"Ai Marmi", st:"רומאית דקה", s:2, ll:[41.8862,12.4713], q:"Pizzeria Ai Marmi, Viale di Trastevere 53, Roma", no:"שולחנות שיש ותנור עצים בטרסטוורה · ערב בלבד"},
+  {n:"Dar Poeta", st:"רומאית", s:1, ll:[41.8918,12.4683], q:"Dar Poeta, Vicolo del Bologna 45, Roma", no:"בסמטאות טרסטוורה · פתוח עד מאוחר"},
+  {n:"Da Remo", st:"רומאית דקה", s:2, ll:[41.8792,12.4748], q:"Pizzeria Da Remo, Piazza di Santa Maria Liberatrice 44, Roma", no:"הפיצריה של טסטצ׳ו · ערב בלבד, סגור בראשון"}
+];
+const STARS = n => "★".repeat(n) + "☆".repeat(3-n);
+function pizzaResults(loc){
+  const from = loc || PL.hotel.ll;
+  const rows = PIZZA.map(p => ({...p, m: walkMin(from, p.ll)}));
+  const near = rows.filter(r => r.m <= 25).sort((a,b) => b.s - a.s || a.m - b.m);
+  const list = (near.length ? near : rows.sort((a,b) => a.m - b.m)).slice(0,4);
+  const g = loc ? `https://www.google.com/maps/search/pizzeria/@${loc[0]},${loc[1]},16z` : mapsNear("pizzeria");
+  return `<p class="small muted">${loc ? "לפי המיקום שלך" : "לא הצלחתי לאתר מיקום, אז המרחקים מחושבים מהמלון"} · ${near.length ? "הטובות ביותר עד 25 דק׳ הליכה" : "הקרובות ביותר"}</p>
+    <div class="list">${list.map(r => `<div class="panel"><div class="row" style="justify-content:space-between"><b>${esc(r.n)}</b><span style="color:var(--ochre-d)" aria-label="ציון ${r.s} מתוך 3">${STARS(r.s)}</span></div>
+      <div class="small"><span class="tag fl">🍕 ${esc(r.st)}</span> · ${r.m > 30 ? "רחוק, עדיף מונית" : `כ-${r.m} דק׳ הליכה`}</div><div class="small muted" style="margin-top:4px">${esc(r.no)}</div>
+      <div class="acts" style="margin-top:8px"><a class="btn red sm" href="${mapsDir(r)}" target="_blank" rel="noopener">🧭 הגעה</a>${r.w ? `<a class="btn ghost sm" href="${r.w}" target="_blank" rel="noopener">📜 תפריט ↗</a>` : ""}</div></div>`).join("")}</div>
+    <a class="btn ghost" style="margin-top:12px" href="${g}" target="_blank" rel="noopener">עוד פיצריות סביבי בגוגל מפות ↗</a>`;
+}
+function openPizza(){
+  sheet(`${sheetHead("🍕 הפיצה הכי טובה לידי")}<div id="pzBody"><p class="small muted">מאתר מיקום…</p></div>`, "הפיצה הכי טובה לידי");
+  let done = false;
+  const show = loc => { if(done) return; done = true; const b = $("pzBody"); if(b) b.innerHTML = pizzaResults(loc); };
+  setTimeout(() => show(null), 7000);
+  try{ navigator.geolocation.getCurrentPosition(p => show([p.coords.latitude, p.coords.longitude]), () => show(null), {enableHighAccuracy:true, timeout:6500, maximumAge:120000}); }
+  catch(e){ show(null); }
+}
 const PHRASES = [
   ["שלום (בוקר / ערב)","Buongiorno / Buonasera","בּוֹנְג׳וֹרְנוֹ / בּוֹנָסֵרָה"],
   ["שולחן לשניים, בבקשה","Un tavolo per due, per favore","אוּן טָבוֹלוֹ פֶּר דוּאֶה, פֶּר פָבוֹרֶה"],
@@ -663,7 +696,7 @@ function viewFood(){
     const items = FOOD.map((f,i) => ({f,i})).filter(x => x.f.a === a.k);
     return `<h2 class="areah">${esc(a.he)}</h2><div class="small muted" style="margin-bottom:8px">${esc(a.when)}</div><div class="list">${items.map(({f,i}) => `<div class="panel food"><div class="bd"><div class="nm">${esc(f.n)}</div><div class="small muted">${esc(f.no)}</div><div class="acts" style="margin-top:8px"><span class="tag fl">${esc(f.tag)}</span></div></div><div class="acts" style="flex-direction:column"><a class="btn red sm" href="${mapsDir(f)}" target="_blank" rel="noopener">🧭 הגעה</a>${menuUrl(f) ? `<a class="btn ghost sm" href="${menuUrl(f)}" target="_blank" rel="noopener">📜 תפריט ↗</a>` : ""}</div></div>`).join("")}</div>`;
   }).join("");
-  return `<section class="sec">${chips}</section><section class="sec">${groups}</section>`;
+  return `<section class="sec"><button class="btn red" type="button" id="pizzaBtn" style="width:100%;min-height:52px;font-size:16px">🍕 הפיצה הכי טובה לידי</button></section><section class="sec">${chips}</section><section class="sec">${groups}</section>`;
 }
 
 /* ============ MORE ============ */
@@ -906,6 +939,7 @@ function wire(v){
   const mf = v.querySelector("#mapFood"); if(mf) mf.onclick = () => { MAPFOOD = !MAPFOOD; renderView(); };
   v.querySelectorAll("[data-place]").forEach(g => { g.onclick = () => openPlace(g.dataset.place); g.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openPlace(g.dataset.place); } }; });
   v.querySelectorAll("[data-food]").forEach(g => { g.onclick = () => openFood(+g.dataset.food); g.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openFood(+g.dataset.food); } }; });
+  const pz = v.querySelector("#pizzaBtn"); if(pz) pz.onclick = openPizza;
   v.querySelectorAll("[data-area]").forEach(b => b.onclick = () => { AREA = b.dataset.area; renderView(); });
   const co = v.querySelector("#chOk"); if(co) co.onclick = () => { store.set("gr_seen_ch", CHANGES.map(c => c.at).sort().slice(-1)[0]); renderView(); };
   v.querySelectorAll("[data-book]").forEach(c => c.onchange = () => { DRAFT.done[c.dataset.book] = c.checked; c.closest(".check").classList.toggle("done", c.checked); renderSaveBar(); });
