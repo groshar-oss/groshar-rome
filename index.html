@@ -244,7 +244,7 @@ const EV = [];
 const ev = (d,t,p,ti,no,o) => EV.push(Object.assign({d,t,p,ti,no,k:"",dur:60}, o||{}));
 ev(0,"09:45",null,"טיסה LY383 לרומא","נתב״ג טרמינל 3 · מושבים 23J ו-23K · מזוודה אחת לכל אחד",{k:"f",dur:225,il:"10:45",doc:"flight",b:"flights"});
 ev(0,"13:30","fco","נחיתה בפיומיצ׳ינו","בביקורת הגבולות יש רישום ביומטרי חדש (EES), לקחת בחשבון זמן",{dur:45});
-ev(0,"14:30","hotel","מונית למלון","רק מוניות לבנות רשמיות מהתחנה · תעריף קבוע €55 לנסיעה עד תוך החומות, כולל הכול · בערך 45 דק׳",{k:"f",dur:45});
+ev(0,"14:30","hotel","מונית למלון","רק מוניות לבנות רשמיות מהתחנה · תעריף קבוע €55 לנסיעה עד תוך החומות, כולל הכול · בערך 45 דק׳",{k:"f",dur:45,taxi:"hotel"});
 ev(0,"15:15","hotel","צ׳ק-אין במלון","ביטול חינם עד 3.2 בחצות",{dur:60,doc:"hotel",b:"hotel"});
 ev(0,"16:30","argentina","הליכה: לארגו ארג׳נטינה והפנתיאון","3 דק׳ מהמלון, ומשם עוד 5 דק׳ לפנתיאון",{dur:50});
 ev(0,"17:30","salotto","אפריטיבו ב-Salotto 42","",{dur:60});
@@ -257,7 +257,7 @@ ev(1,"13:15","roscioli","צהריים ב-Roscioli Salumeria","",{dur:90,b:"rosci
 ev(1,"15:00","hotel","מנוחה במלון","",{dur:120});
 ev(1,"17:40","russie","אפריטיבו בחצר של Hotel de Russie","Stravinskij Bar · מונית קצרה או 30 דק׳ הליכה דרך הקורסו",{dur:55});
 ev(1,"18:45","margutta","הליכה בוויה מרגוטה לכיוון זומה","רחוב האמנים, ומשם דרך ויה דל קורסו · כ-15 דק׳",{dur:45});
-ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4 · לבוש מסודר · אם בא לכם, עולים אחרי הארוחה לדרינק ברופטופ בקומה 5, בלי הזמנה",{dur:135,b:"zuma"});
+ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4 · לבוש מסודר · אם בא לכם, עולים אחרי הארוחה לדרינק ברופטופ בקומה 5, בלי הזמנה",{dur:135,b:"zuma",tbd:1});
 ev(1,"23:00","jerry","קוקטייל אחרון: The Jerry Thomas Project","ספיקאיזי, כ-15 דק׳ הליכה מזומה · הזמנה בטלפון בלבד · נפתח ב-22:00 או ב-23:00, לוודא בטלפון",{k:"r",dur:75});
 ev(2,"09:00","portaportese","שוק הפשפשים פורטה פורטזה","20 דק׳ הליכה מהמלון או טראם 8",{dur:90});
 ev(2,"10:45","smt","שיטוט בטרסטוורה","סנטה מריה בטרסטוורה והסמטאות סביבה",{dur:75});
@@ -277,7 +277,7 @@ ev(3,"15:00","keyhole","האוונטינו: חור המנעול","15 דק׳ הל
 ev(3,"15:45","aranci","גן התפוזים","תצפית על העיר",{dur:75});
 ev(3,"17:15","aranci","שקיעה מגן התפוזים","בסביבות 17:30",{k:"r",dur:20});
 ev(3,"18:10","hotel","איסוף המזוודות מהמלון","",{dur:20});
-ev(3,"18:30","fco","מונית לשדה","בשעות העומס 45–60 דק׳ · להגיע כ-3 שעות לפני הטיסה",{k:"f",dur:60});
+ev(3,"18:30","fco","מונית לשדה","בשעות העומס 45–60 דק׳ · להגיע כ-3 שעות לפני הטיסה",{k:"f",dur:60,taxi:"fco"});
 ev(3,"22:10","fco","טיסה LY384 הביתה","מושבים 22J ו-22K · נחיתה 02:30 שעון ישראל",{k:"f",dur:200,doc:"flight",b:"flights"});
 ev(0,"16:30","navona","או: פיאצה נבונה ו-Via dei Coronari","במקום לארגו ארג׳נטינה · 10 דק׳ מהמלון",{k:"r",dur:50});
 ev(0,"17:15","ignazio","בדרך: תקרת סנט׳ איגנציו","50 מטר מ-Salotto 42 · כניסה חופשית",{k:"r",dur:15});
@@ -299,7 +299,7 @@ EV.forEach((e,i) => e.i = i);
 
 /* ============ BOOKINGS ============ */
 const BOOK = [
-  {id:"zuma", he:"זומה – שולחן לשבת 6.2 בשעה 20:00", u:"https://zumarestaurant.com/book?loc=rome", urgent:1},
+  {id:"zuma", he:"זומה – שולחן לשבת 6.2 (מנסים 20:30)", u:"https://zumarestaurant.com/book?loc=rome", urgent:1},
   {id:"colonna", he:"פאלאצו קולונה – כרטיסים לשבת 6.2 בבוקר", u:"https://www.galleriacolonna.it"},
   {id:"roscioli", he:"Roscioli Salumeria – צהריים בשבת 13:15", u:"https://www.salumeriaroscioli.com"},
   {id:"nonnabetta", he:"Nonna Betta – צהריים בראשון 13:00", u:"https://www.nonnabetta.it"},
@@ -329,6 +329,7 @@ const TL = [
   {at:"2027-02-02", id:"uv", he:"דדליין ביטול חינם: U-Visionary"},
   {at:"2027-02-03", id:"radisson", he:"דדליין ביטול חינם: Radisson"},
   {at:"2027-02-03", id:"cash", he:"לעדכן שער אירו במחשבון ולהצטייד במעט מזומן"},
+  {at:"2027-02-04", id:"offline", he:"לשמור את הכרטיסים ואישור המלון לשימוש בלי אינטרנט, בשני הטלפונים", note:"באפליקציית Drive: ⋮ ליד כל קובץ ← זמין במצב אופליין · לבדוק במצב טיסה שהם נפתחים", u:"https://drive.google.com/drive/folders/1JWvCEmAfuD5i7-Famh5j3whbXiBSXLZa"},
   {at:"2027-02-04", id:"checkin", he:"צ׳ק-אין אונליין לטיסת אל על LY383", u:"https://www.elal.com", note:"נפתח 24 שעות לפני הטיסה, כלומר ב-4.2 ב-10:45"}
 ].filter(t => !t.at.startsWith("__"));
 const tlDone = t => t.b ? isDone(t.b) : !!store.get("gr_tl",{})[t.id];
@@ -390,6 +391,7 @@ const FOOD = [
 
 /* ============ CHANGES (banner hides after 48 h) ============ */
 const CHANGES = [
+  {at:"2026-12-12T10:00:00Z", he:"לו״ז: בכל כרטיס אפשר לבחור ברגל או תחבורה ציבורית · בכרטיסי המונית: העתקת הכתובת באיטלקית · זומה מופיעה בלי שעה עד שיש אישור"},
   {at:"2026-11-04T20:20:00Z", he:"לו״ז: נוספו 14 המלצות בלי הזמנה – תצפיות, מזרקות ואזורי קניות בכל יום · טרווי אחרי 22:00 בלי כרטיס"},
   {at:"2026-11-04T12:45:00Z", he:"חדש: רשימת \"לפני הטיסה\" עם תאריכים, קו מסלול יומי במפה, תוכנית גשם לכל יום, מידע על תחבורה, אירועים ברומא ומילון לאיטלקית"},
   {at:"2026-11-04T11:30:00Z", he:"חדש באוכל: ארוחת בוקר ליד המלון – 7 בתי קפה, מאפיות ובראנץ׳"},
@@ -472,6 +474,16 @@ const daysLeft = () => Math.max(0, Math.ceil((DEP - Date.now()) / 86400000));
 const phase = () => { const n = Date.now(); return n < DEP ? "before" : (n < END ? "during" : "after"); };
 const docLinks = key => (DOCS[key]||[]).map(([l,u]) => `<a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">🎟️ ${esc(l)} ↗</a>`).join("");
 const meStore = () => store.get("gr_me", null);
+/* how to get there: on foot or public transport (Google Maps picks the lines) */
+const goBtns = (p, big) => `<a class="btn red ${big ? "" : "sm"}" href="${mapsDir(p)}" target="_blank" rel="noopener">🚶 ברגל</a><a class="btn ghost ${big ? "" : "sm"}" href="${mapsDir(p,"transit")}" target="_blank" rel="noopener">🚌 תחבורה ציבורית</a>`;
+const TAXI = {
+  hotel:{he:"📋 העתקת כתובת המלון באיטלקית", txt:"Radisson Collection Hotel, Roma Antica, Via delle Botteghe Oscure 46, 00186 Roma"},
+  fco:{he:"📋 העתקת יעד לנהג: פיומיצ׳ינו טרמינל 3", txt:"Aeroporto di Roma Fiumicino, Terminal 3 (partenze)"}
+};
+const taxiBtn = (key, big) => `<button class="btn ghost ${big ? "" : "sm"}" type="button" data-copy="${esc(TAXI[key].txt)}">${TAXI[key].he}</button>`;
+/* time shown on a card: a booked time written in the booking note wins; an unconfirmed booking shows no time */
+const noteTime = e => { const m = e.b && isDone(e.b) && String(DRAFT.notes[e.b]||"").match(/\b([01]?\d|2[0-3]):[0-5]\d\b/); return m ? m[0] : null; };
+const shownTime = e => e.il ? e.il : (noteTime(e) || (e.tbd && !isDone(e.b) ? null : e.t));
 
 /* ============ ROUTING ============ */
 const TABS = [["now","עכשיו"],["schedule","לו״ז"],["map","מפה"],["food","אוכל"],["more","הזמנות ועוד"]];
@@ -545,10 +557,11 @@ function nearRow(){
 }
 function evCard(e, opts){
   const p = e.p ? PL[e.p] : null, rec = e.k === "r";
-  const time = e.il ? `${e.il}<small>שעון ישראל</small>` : `${e.t}<small>${opts && opts.day ? esc(DAYS[e.d].short) : ""}</small>`;
+  const st = shownTime(e);
+  const time = e.il ? `${e.il}<small>שעון ישראל</small>` : st ? `${st}<small>${opts && opts.day ? esc(DAYS[e.d].short) : ""}</small>` : `<span style="font-size:14px">טרם<br>הוזמן</span><small>${opts && opts.day ? esc(DAYS[e.d].short) : "שעה לא סופית"}</small>`;
   const book = e.b ? (isDone(e.b) ? `<span class="tag done">✓ הוזמן${DRAFT.notes[e.b] ? " · " + esc(DRAFT.notes[e.b]) : ""}</span>` : `<span class="tag need">עוד לא הוזמן</span>`) : "";
   const fl = e.k === "f" ? `<span class="tag fl">✈︎ תחבורה</span>` : "";
-  const acts = [p && !p.off ? `<a class="btn red sm" href="${mapsDir(p)}" target="_blank" rel="noopener">🧭 הגעה</a>` : "", e.doc ? docLinks(e.doc) : ""].join("");
+  const acts = [e.taxi ? taxiBtn(e.taxi) : (p && !p.off ? goBtns(p) : ""), e.doc ? docLinks(e.doc) : ""].join("");
   return `<article class="${rec ? "rec" : "panel"} ev${rec ? " rec" : ""}" data-ev="${e.i}" tabindex="0" role="button" aria-label="${esc(e.ti)}">
     <div class="tm">${time}</div>
     <div class="bd">${rec ? `<div class="lab">💡 המלצה</div>` : ""}<div class="ti">${esc(e.ti)}</div>
@@ -580,16 +593,19 @@ function viewNow(){
     const n = Date.now();
     const cur = [...EV].reverse().find(e => e.k !== "r" && e.ts <= n && e.ts + e.dur*60000 > n);
     const nxt = EV.find(e => e.ts > n && e.k !== "r");
-    if(cur) parts.push(`<section class="sec"><h2>עכשיו</h2>${evCard(cur)}</section>`);
     if(nxt){
       const mins = Math.round((nxt.ts - n)/60000);
       let walk = "";
       const from = cur && cur.p ? PL[cur.p] : null, to = nxt.p ? PL[nxt.p] : null;
       if(from && to && !from.off && !to.off && from !== to){ const w = walkMin(from.ll,to.ll); walk = ` · ${w} דק׳ הליכה${mins - w < 10 ? " · כדאי לצאת עכשיו" : ""}`; }
       parts.push(`<section class="sec"><h2>הבא בתור</h2><div class="small" style="margin-bottom:6px"><span class="count">בעוד ${fmtDur(mins)}</span>${walk}</div>${evCard(nxt)}</section>`);
+    } else parts.push(`<section class="sec"><div class="panel">זהו, הטיול נגמר. נסיעה טובה הביתה.</div></section>`);
+    parts.push(`<section class="sec"><div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><b style="flex:1 1 100%">🏨 חזרה למלון</b>${goBtns(PL.hotel)}${taxiBtn("hotel")}</div></section>`);
+    if(cur) parts.push(`<section class="sec"><h2>עכשיו</h2>${evCard(cur)}</section>`);
+    if(nxt){
       const after = EV.filter(e => e.ts > nxt.ts && e.d === nxt.d).slice(0,3);
       if(after.length) parts.push(`<section class="sec"><h2>אחר כך היום</h2><div class="list">${after.map(e => evCard(e)).join("")}</div></section>`);
-    } else parts.push(`<section class="sec"><div class="panel">זהו, הטיול נגמר. נסיעה טובה הביתה.</div></section>`);
+    }
   } else if(ph === "before"){
     const nb = EV.find(e => e.b === "zuma");
     const next = TL.filter(t => !tlDone(t)).sort((a,b) => a.at.localeCompare(b.at)).slice(0,4);
@@ -601,7 +617,8 @@ function viewNow(){
   } else {
     parts.push(`<section class="sec"><div class="panel">מקווים שנהניתם. המסלול המלא נשאר בלשונית לו״ז.</div></section>`);
   }
-  if(ph !== "after") parts.splice(ph === "before" ? 1 : 0, 0, `<section class="sec"><h2>הכי קרוב אליי</h2>${nearRow()}</section>`);
+  if(ph === "before") parts.splice(1, 0, `<section class="sec"><h2>הכי קרוב אליי</h2>${nearRow()}</section>`);
+  if(ph === "during") parts.splice(Math.min(parts.length, 3), 0, `<section class="sec"><h2>הכי קרוב אליי</h2>${nearRow()}</section>`);
   if(ph === "during") parts.push(`<section class="sec"><h2>מזג אוויר</h2>${wxBlock()}</section>`);
   return parts.join("");
 }
@@ -613,7 +630,7 @@ function dayList(i){
   let html = "";
   list.forEach((e,j) => { if(j){ const prev = [...list.slice(0,j)].reverse().find(x => x.k !== "r") || list[j-1]; html += gapLine(prev, e); } html += evCard(e); });
   const rain = (RAIN[i]||[]);
-  const rainBox = rain.length ? `<details class="rec fold" style="margin-bottom:10px"><summary>☔ תוכנית ב׳ אם יורד גשם</summary><div class="list" style="margin-top:8px">${rain.map(r => `<div><div style="font-weight:700">${esc(r.he)}</div><div class="small muted">${esc(r.no)}</div><div class="acts" style="margin-top:6px">${r.q ? `<a class="btn red sm" href="${mapsDir(r)}" target="_blank" rel="noopener">🧭 הגעה</a>` : ""}${r.w ? `<a class="btn ghost sm" href="${r.w}" target="_blank" rel="noopener">אתר ↗</a>` : ""}</div></div>`).join("")}</div></details>` : "";
+  const rainBox = rain.length ? `<details class="rec fold" style="margin-bottom:10px"><summary>☔ תוכנית ב׳ אם יורד גשם</summary><div class="list" style="margin-top:8px">${rain.map(r => `<div><div style="font-weight:700">${esc(r.he)}</div><div class="small muted">${esc(r.no)}</div><div class="acts" style="margin-top:6px">${r.q ? goBtns(r) : ""}${r.w ? `<a class="btn ghost sm" href="${r.w}" target="_blank" rel="noopener">אתר ↗</a>` : ""}</div></div>`).join("")}</div></details>` : "";
   return `<div class="daytitle">${esc(DAYS[i].he)}</div><div class="small muted" style="margin-bottom:10px">${esc(DAYS[i].t)}</div>${rainBox}<div class="list">${html}</div>`;
 }
 function searchResults(q){
@@ -776,6 +793,13 @@ function sheet(html, label){
   const f = document.querySelector("#sheet .x"); if(f) f.focus();
 }
 function closeSheet(){ if(CHATCTL) CHATCTL.abort(); $("sheet").innerHTML = ""; }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if(!b) return;
+  const txt = b.dataset.copy, label = b.textContent;
+  try{ await navigator.clipboard.writeText(txt); b.textContent = "✓ הועתק"; }
+  catch(err){ b.textContent = txt; b.style.userSelect = "all"; b.style.direction = "ltr"; }
+  setTimeout(() => { if(b.textContent === "✓ הועתק") b.textContent = label; }, 2500);
+});
 document.addEventListener("keydown", e => { if(e.key === "Escape" && $("scrim")) closeSheet(); });
 function sheetHead(t){ return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>${esc(t)}</h2><button class="x" data-close type="button" aria-label="סגירה">✕</button></div>`; }
 function placeBody(p){
@@ -786,8 +810,9 @@ function openEvent(i){
   const e = EV[i], p = e.p ? PL[e.p] : null;
   const prev = EV.slice(0,i).reverse().find(x => x.d === e.d && x.p && x.k !== "r");
   const fromPrev = prev && p && prev.p !== e.p && !PL[prev.p].off && !p.off ? `<p class="small">🚶 מ${esc(PL[prev.p].he)}: כ-${walkMin(PL[prev.p].ll,p.ll)} דק׳ הליכה</p>` : "";
-  sheet(`${sheetHead(e.ti)}<p><b>${esc(DAYS[e.d].he)} · ${e.il ? e.il + " שעון ישראל" : e.t}</b>${e.k === "r" ? " · 💡 המלצה" : ""}</p>${e.no ? `<p>${esc(e.no)}</p>` : ""}
+  sheet(`${sheetHead(e.ti)}<p><b>${esc(DAYS[e.d].he)} · ${e.il ? e.il + " שעון ישראל" : (shownTime(e) || "שעה לא סופית, טרם הוזמן")}</b>${e.k === "r" ? " · 💡 המלצה" : ""}</p>${e.no ? `<p>${esc(e.no)}</p>` : ""}
     ${e.b && BOOK.find(b => b.id === e.b) ? `<p>${isDone(e.b) ? `<span class="tag done">✓ הוזמן${DRAFT.notes[e.b] ? " · " + esc(DRAFT.notes[e.b]) : ""}</span>` : `<span class="tag need">עוד לא הוזמן</span> <a href="${BOOK.find(b=>b.id===e.b).u}" target="_blank" rel="noopener">להזמנה ↗</a>`}</p>` : ""}
+    ${e.taxi ? `<div class="acts" style="margin-bottom:10px">${taxiBtn(e.taxi, 1)}</div>` : ""}
     ${e.doc ? `<div class="acts" style="margin-bottom:10px">${docLinks(e.doc)}</div>` : ""}
     ${p ? `<h3 style="font-size:17px;margin:12px 0 4px">📍 ${esc(p.he)}</h3>${placeBody(p)}${fromPrev}` : ""}`, e.ti);
 }
@@ -832,7 +857,7 @@ function buildICS(){
   EV.filter(e => e.k !== "r").forEach(e => {
     const p = e.p ? PL[e.p] : null;
     L.push("BEGIN:VEVENT", `UID:roma2027-${e.i}@groshar`, `DTSTAMP:${icsT(Date.now())}`, `DTSTART:${icsT(e.ts)}`, `DTEND:${icsT(e.ts + Math.max(15,e.dur)*60000)}`,
-      `SUMMARY:${icsEsc(e.ti)}`, `DESCRIPTION:${icsEsc(e.no||"")}`, p ? `LOCATION:${icsEsc(p.q)}` : "LOCATION:Ben Gurion Airport",
+      `SUMMARY:${icsEsc(e.ti + (e.tbd && !isDone(e.b) ? " (שעה לא סופית)" : ""))}`, `DESCRIPTION:${icsEsc(e.no||"")}`, p ? `LOCATION:${icsEsc(p.q)}` : "LOCATION:Ben Gurion Airport",
       "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(e.ti),"TRIGGER:-PT30M","END:VALARM","END:VEVENT");
   });
   L.push("END:VCALENDAR");
@@ -1001,4 +1026,5 @@ if(window.claude && window.claude.use){
 if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)){ navigator.serviceWorker.register("sw.js").catch(() => {}); }
 })();
 </script>
+
 </body></html>
