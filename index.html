@@ -147,7 +147,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance}
 <nav class="tabs" aria-label="ניווט"><div class="in gut" id="tabs"></div></nav>
 <div id="savebar"></div>
 <div id="sheet"></div>
-<script type="application/json" id="state">{"announce":"","announceDate":"","done":{"flights":true,"hotel":true},"notes":{}}</script>
+<script type="application/json" id="state">{"announce":"","announceDate":"","done":{"flights":true,"hotel":true,"zuma":true},"notes":{"zuma":"20:15–22:15 · 2 סועדים · ביטול עד 24 שעות לפני"}}</script>
 <script id="app-script">
 (function(){
 "use strict";
@@ -257,7 +257,7 @@ ev(1,"13:15","roscioli","צהריים ב-Roscioli Salumeria","",{dur:90,b:"rosci
 ev(1,"15:00","hotel","מנוחה במלון","",{dur:120});
 ev(1,"17:40","russie","אפריטיבו בחצר של Hotel de Russie","Stravinskij Bar · מונית קצרה או 30 דק׳ הליכה דרך הקורסו",{dur:55});
 ev(1,"18:45","margutta","הליכה בוויה מרגוטה לכיוון זומה","רחוב האמנים, ומשם דרך ויה דל קורסו · כ-15 דק׳",{dur:45});
-ev(1,"20:00","zuma","ארוחת ערב בזומה","קומה 4 · לבוש מסודר · אם בא לכם, עולים אחרי הארוחה לדרינק ברופטופ בקומה 5, בלי הזמנה",{dur:135,b:"zuma",tbd:1});
+ev(1,"20:15","zuma","ארוחת ערב בזומה","השולחן שלנו עד 22:15 · קומה 4 · לבוש מסודר · אם בא לכם, עולים אחרי הארוחה לדרינק ברופטופ בקומה 5, בלי הזמנה",{dur:120,b:"zuma"});
 ev(1,"23:00","jerry","קוקטייל אחרון: The Jerry Thomas Project","ספיקאיזי, כ-15 דק׳ הליכה מזומה · הזמנה בטלפון בלבד · נפתח ב-22:00 או ב-23:00, לוודא בטלפון",{k:"r",dur:75});
 ev(2,"09:00","portaportese","שוק הפשפשים פורטה פורטזה","20 דק׳ הליכה מהמלון או טראם 8",{dur:90});
 ev(2,"10:45","smt","שיטוט בטרסטוורה","סנטה מריה בטרסטוורה והסמטאות סביבה",{dur:75});
@@ -285,7 +285,7 @@ ev(0,"16:40","governo","קניות: Via del Governo Vecchio","וינטג׳ וב�
 ev(1,"12:00","trevi","3 דק׳ מקולונה: מזרקת טרווי","כרטיס €2 לאגן · או לחזור בלילה, ראו 22:20",{k:"r",dur:15});
 ev(1,"15:00","shopping","במקום מנוחה: קניות","Via del Corso, Via Condotti, Via del Babuino · 15 דק׳ מהמלון",{k:"r",dur:120});
 ev(1,"16:55","pincio","שקיעה מטרסת הפינצ׳ו","5 דק׳ מהבר של Hotel de Russie · חינם",{k:"r",dur:35});
-ev(1,"22:20","trevi","טרווי בלילה","8 דק׳ מזומה · אחרי 22:00 בלי כרטיס וכמעט ריק",{k:"r",dur:20});
+ev(1,"22:25","trevi","טרווי בלילה","8 דק׳ מזומה · אחרי 22:00 בלי כרטיס וכמעט ריק",{k:"r",dur:20});
 ev(2,"11:30","gianicolo","תצפית מהג׳ניקולו","15 דק׳ עלייה מסנטה מריה בטרסטוורה · חינם",{k:"r",dur:35});
 ev(2,"14:50","tartarughe","מזרקת הצבים","2 דק׳ מ-Boccione",{k:"r",dur:10});
 ev(2,"18:20","campidoglio","הפורום המואר מהקפיטול","בדרך מדוריה פמפילי למונטי · חינם",{k:"r",dur:20});
@@ -299,7 +299,7 @@ EV.forEach((e,i) => e.i = i);
 
 /* ============ BOOKINGS ============ */
 const BOOK = [
-  {id:"zuma", he:"זומה – שולחן לשבת 6.2 (מנסים 20:30)", u:"https://zumarestaurant.com/book?loc=rome", urgent:1},
+  {id:"zuma", he:"זומה – שבת 6.2, 20:15–22:15 · ביטול עד 24 שעות לפני", u:"https://zumarestaurant.com/book?loc=rome", urgent:1},
   {id:"colonna", he:"פאלאצו קולונה – כרטיסים לשבת 6.2 בבוקר", u:"https://www.galleriacolonna.it"},
   {id:"roscioli", he:"Roscioli Salumeria – צהריים בשבת 13:15", u:"https://www.salumeriaroscioli.com"},
   {id:"nonnabetta", he:"Nonna Betta – צהריים בראשון 13:00", u:"https://www.nonnabetta.it"},
@@ -391,6 +391,7 @@ const FOOD = [
 
 /* ============ CHANGES (banner hides after 48 h) ============ */
 const CHANGES = [
+  {at:"2026-12-12T20:00:00Z", he:"זומה הוזמנה: שבת 6.2 בשעה 20:15, השולחן עד 22:15"},
   {at:"2026-12-12T10:00:00Z", he:"לו״ז: בכל כרטיס אפשר לבחור ברגל או תחבורה ציבורית · בכרטיסי המונית: העתקת הכתובת באיטלקית · זומה מופיעה בלי שעה עד שיש אישור"},
   {at:"2026-11-04T20:20:00Z", he:"לו״ז: נוספו 14 המלצות בלי הזמנה – תצפיות, מזרקות ואזורי קניות בכל יום · טרווי אחרי 22:00 בלי כרטיס"},
   {at:"2026-11-04T12:45:00Z", he:"חדש: רשימת \"לפני הטיסה\" עם תאריכים, קו מסלול יומי במפה, תוכנית גשם לכל יום, מידע על תחבורה, אירועים ברומא ומילון לאיטלקית"},
